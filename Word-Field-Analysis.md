@@ -1,0 +1,1 @@
+*This page describes how to do a word field analysis by figure or text. It assumes that the text has been loaded somehow.*
