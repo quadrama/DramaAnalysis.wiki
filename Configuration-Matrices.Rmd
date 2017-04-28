@@ -41,7 +41,9 @@ barplot(c$matrix, legend.text = c$figure, args.legend = list(cex=0.5), col=qd.co
 Configuration matrices are also often used to get an overview of who is copresent on stage. First, we create a configuration matrix that only represents presence or absence of a figure (and we switch to scenes). Obviously, the resulting matrix has many more columns.
 ```{r}
 c <- configuration(rksp.0.mtext, only.presence = TRUE, by="Scene")
-c$matrix
+
+# to see the matrix (not shown here):
+# c$matrix 
 ``` 
 
 Creating a co-occurrence matrix is a simple matter of matrix multiplication:
@@ -49,7 +51,6 @@ Creating a co-occurrence matrix is a simple matter of matrix multiplication:
 rksp.0.co <- c$matrix %*% t(c$matrix)
 rownames(rksp.0.co) <- c$figure
 colnames(rksp.0.co) <- c$figure
-rksp.0.co
 ```
 
 This can be visualised in a simple heat map:
