@@ -4,7 +4,6 @@ output:
     variant: markdown_github
 ---
 
-## Loading texts
 As configuration matrices are dependent on information about acts and scenes, we need to load the texts in such a way that this information is present. The function `load.text2()` does exactly that.  Alternatively, one can use the dataset `rksp.0.mtext`.
 
 ```{r setup}
@@ -35,4 +34,37 @@ Since each act has a different length, it would be useful to normalize each bloc
 c$matrix <- scale(c$matrix, center=FALSE, scale=colSums(c$matrix))
 c$matrix
 barplot(c$matrix, legend.text = c$figure, args.legend = list(cex=0.5), col=qd.colors)
+```
+
+## Copresence
+
+Configuration matrices are also often used to get an overview of who is copresent on stage. First, we create a configuration matrix that only represents presence or absence of a figure (and we switch to scenes). Obviously, the resulting matrix has many more columns.
+```{r}
+c <- configuration(rksp.0.mtext, only.presence = TRUE, by="Scene")
+c$matrix
+``` 
+
+Creating a co-occurrence matrix is a simple matter of matrix multiplication:
+```{r}
+rksp.0.co <- c$matrix %*% t(c$matrix)
+rownames(rksp.0.co) <- c$figure
+colnames(rksp.0.co) <- c$figure
+rksp.0.co
+```
+
+This can be visualised in a simple heat map:
+```{r}
+image(rksp.0.co, col = rev(gray((0:15)/15)),xaxt= "n", yaxt= "n")
+axis(1, at = seq(0,1,length.out = length(c$figure)), labels = c$figure, las=3)
+axis(2, at = seq(0,1,length.out = length(c$figure)), labels = c$figure, las=1)
+```
+
+... or even a co-occurrence network, using the package `igraph`:
+
+```{r}
+require(igraph)
+
+g <- graph_from_adjacency_matrix(rksp.0.co, weighted = TRUE, mode="undirected", diag=FALSE)
+lay <- layout_nicely(g)
+plot.igraph(g, layout=lay, vertex.label.cex=0.6)
 ```
