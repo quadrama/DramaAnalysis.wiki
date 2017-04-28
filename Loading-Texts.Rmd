@@ -1,0 +1,27 @@
+---
+output: 
+  md_document:
+    variant: markdown_github
+---
+
+## Default Loading
+
+The package offers multiple ways of loading parts of an annotated text into R. Most functions, however, expect text that has been loaded using the function `load.text()`. Texts can be loaded directly from XMI files, if the directory in which the files are stored is known. This has to be configured. In this guide, we assume the texts to be in a directory called `DATADIR`. The directory is expected to have a sub directory called `xmi`, with further sub directories for different data sources (e.g., `tg` for files coming from the TextGrid repository).
+
+```{r  setup, include=FALSE}
+DATADIR <- "/Users/reiterns/Documents/QuaDramA/Data"
+library(DramaAnalysis)
+```
+
+```{r}
+library(DramaAnalysis)
+setup(datadir=DATADIR)
+rksp.0.text <- load.text("tg:rksp.0", tokens=TRUE)
+colnames(rksp.0.text)
+```
+The resulting data.frame contains nine columns, with each word on a separate row. Column names are displayed above: Columns 1 and 2 are about the entire dramatic text (length in tokens and id), columns 3-6 are about utterances: begin and end character position of the utterance, and the speaker name and numeric id. The remaining 3 columns contain the surface, part of speech and lemma of each token.
+
+```{r}
+summary(rksp.0.text)
+```
+
