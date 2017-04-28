@@ -41,7 +41,8 @@ mat
 b <- barplot(mat$values,col=qd.colors)
 
 # Add figure names (if needed/wanted)
-text(x=b,y=t(mat$cs+(mat$values/2)),labels=t(substr(mat$labels,0,20)))
+text(x=b,y=t(mat$cs+(mat$values/2)),
+     labels=t(substr(mat$labels,0,20)))
 ```
 
 Since many of these labels are barely readable, we can restrict the number of displayed labels to, say, the top 5 figures (i.e., the five figures that speak the most). We do this by selecting only the top 5 rows in the matrices, using the function `head()`.
@@ -53,5 +54,6 @@ b <- barplot(mat$values,col=qd.colors)
 top <- 5
 
 # Add figure names (if needed/wanted)
-text(x=b,y=t(head(mat$cs,top)+(head(mat$values,top)/2)),labels=t(substr(head(mat$labels,top),0,20)))
+text(x=b, y=t(head(mat$cs,top)+(head(mat$values,top)/2)),
+     labels=t(substr(head(mat$labels,top),0,20)))
 ```

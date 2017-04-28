@@ -210,7 +210,8 @@ mat
 b <- barplot(mat$values,col=qd.colors)
 
 # Add figure names (if needed/wanted)
-text(x=b,y=t(mat$cs+(mat$values/2)),labels=t(substr(mat$labels,0,20)))
+text(x=b,y=t(mat$cs+(mat$values/2)),
+     labels=t(substr(mat$labels,0,20)))
 ```
 
 ![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-3-1.png)
@@ -224,7 +225,8 @@ b <- barplot(mat$values,col=qd.colors)
 top <- 5
 
 # Add figure names (if needed/wanted)
-text(x=b,y=t(head(mat$cs,top)+(head(mat$values,top)/2)),labels=t(substr(head(mat$labels,top),0,20)))
+text(x=b, y=t(head(mat$cs,top)+(head(mat$values,top)/2)),
+     labels=t(substr(head(mat$labels,top),0,20)))
 ```
 
 ![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-4-1.png)
