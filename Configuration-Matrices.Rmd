@@ -1,0 +1,38 @@
+---
+output: 
+  md_document:
+    variant: markdown_github
+---
+
+## Loading texts
+As configuration matrices are dependent on information about acts and scenes, we need to load the texts in such a way that this information is present. The function `load.text2()` does exactly that.  Alternatively, one can use the dataset `rksp.0.mtext`.
+
+```{r setup}
+library(DramaAnalysis)
+data(rksp.0.mtext)
+colnames(rksp.0.mtext)
+```
+
+In addition to the regular text and speakers, this table also contains informatio about the scenes and acts in which each token is spoken.
+
+```{r}
+c <- configuration(rksp.0.mtext)
+c$matrix
+c$figure
+```
+
+This creates a basic configuration matrix, but instead of just containing the presence or absence of a figure, it contains the number of spoken tokens for each act for each figure. 
+
+We can use this easily to create a stacked bar chart, showing the distribution visually (you probably need a color palette with more than ten colors ... )
+
+```{r}
+barplot(c$matrix, legend.text = c$figure, args.legend = list(cex=0.5), col=qd.colors)
+```
+
+Since each act has a different length, it would be useful to normalize each block, according to the total number of spoken tokens. This way, we can display the relative active presence of each figure in each act. We normalize by dividing by the sum of each column.
+
+```{r}
+c$matrix <- scale(c$matrix, center=FALSE, scale=colSums(c$matrix))
+c$matrix
+barplot(c$matrix, legend.text = c$figure, args.legend = list(cex=0.5), col=qd.colors)
+```
