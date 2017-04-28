@@ -17,6 +17,9 @@ library(DramaAnalysis)
 
 ``` r
 setup()
+
+## Apr 28, 2017 10:41:45 AM de.unistuttgart.ims.drama.data.DataLoader loadConfig
+## INFO: No config file found, using default values. /Users/reiterns/Documents/QuaDramA/DramaAnalysis.wiki/settings.properties
 ```
 
 When you see the above output, rJava and DramaAnalysis are working fine. The **path** you're seeing on the last line should be different (unless you're on a Mac and your user name is `reiterns`).
