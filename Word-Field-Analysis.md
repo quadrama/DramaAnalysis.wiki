@@ -2,6 +2,7 @@
 -   [Single word field](#single-word-field)
 -   [Multiple Word Fields](#multiple-word-fields)
     -   [Bar plot by figure](#bar-plot-by-figure)
+    -   [Bar plot by field](#bar-plot-by-field)
 
 *This page describes how to do a word field analysis by figure or text. It assumes that the text has been loaded somehow and that the package `DramaAnalysis` has been loaded.*
 
@@ -130,7 +131,11 @@ barplot(as.matrix(dstat[28,3:7]), # we select Romeo's line
         )
 ```
 
-![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-8-1.png) \#\#\# Bar plot by field ... but we can also analyse who uses words of a certain field how often
+![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-8-1.png)
+
+### Bar plot by field
+
+... but we can also analyse who uses words of a certain field how often
 
 ``` r
 barplot(as.matrix(dstat$Liebe),

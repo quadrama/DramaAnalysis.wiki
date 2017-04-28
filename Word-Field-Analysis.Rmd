@@ -90,6 +90,7 @@ colnames(dstat)
 The variable `dstat` now contains multiple columns, one for each word field.
 
 ### Bar plot by figure
+
 We can now display the distribution of the words of a single figure over these word fields:
 
 ```{r}
@@ -98,7 +99,10 @@ barplot(as.matrix(dstat[28,3:7]), # we select Romeo's line
         col=qd.colors # more colors
         )
 ```
+
+
 ### Bar plot by field
+
 ... but we can also analyse who uses  words of a certain field how often
 
 ```{r}
