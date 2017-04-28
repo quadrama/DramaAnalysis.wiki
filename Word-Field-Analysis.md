@@ -1,6 +1,7 @@
 -   [Word Field Definition](#word-field-definition)
 -   [Single word field](#single-word-field)
 -   [Multiple Word Fields](#multiple-word-fields)
+    -   [Bar plot by figure](#bar-plot-by-figure)
 
 *This page describes how to do a word field analysis by figure or text. It assumes that the text has been loaded somehow and that the package `DramaAnalysis` has been loaded.*
 
@@ -104,7 +105,7 @@ The following examples use the baseurl `https://raw.githubusercontent.com/quadra
 ``` r
 baseUrl <- "https://raw.githubusercontent.com/quadrama/metadata/ec8ae3ddd32fa71be4ea0e7f6c634002a002823d/fields/"
 dstat <- dictionary.statistics(vndf.0.text, 
-                               fieldnames=c("Liebe", "Krieg"),
+                               fieldnames=c("Liebe", "Krieg", "Familie", "Ratio", "Religion"),
                                baseurl = baseUrl, 
                                names = TRUE,
                                normalize.by.figure = TRUE,
@@ -113,6 +114,33 @@ dstat <- dictionary.statistics(vndf.0.text,
 colnames(dstat)       
 ```
 
-    ## [1] "drama"  "figure" "Liebe"  "Krieg"
+    ## [1] "drama"    "figure"   "Liebe"    "Krieg"    "Familie"  "Ratio"   
+    ## [7] "Religion"
 
 The variable `dstat` now contains multiple columns, one for each word field.
+
+### Bar plot by figure
+
+We can now display the distribution of the words of a single figure over these word fields:
+
+``` r
+barplot(as.matrix(dstat[28,3:7]), # we select Romeo's line
+        main="Romeo's speech", # plot title
+        col=qd.colors # more colors
+        )
+```
+
+![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-8-1.png) \#\#\# Bar plot by field ... but we can also analyse who uses words of a certain field how often
+
+``` r
+barplot(as.matrix(dstat$Liebe),
+        main="Use of love words", # title for plot
+        beside = TRUE, # not stacked
+        names.arg = dstat$figure, # x axis labels
+        las=3, # rotation for labels
+        col=qd.colors, # more colors
+        cex.names = 0.7 # font size
+        )
+```
+
+![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-9-1.png)
