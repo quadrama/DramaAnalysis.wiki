@@ -1,3 +1,9 @@
+-   [Matrices](#matrices)
+-   [Copresence](#copresence)
+
+Matrices
+--------
+
 As configuration matrices are dependent on information about acts and scenes, we need to load the texts in such a way that this information is present. The function `load.text2()` does exactly that. Alternatively, one can use the dataset `rksp.0.mtext`.
 
 ``` r
