@@ -1,0 +1,25 @@
+---
+output: 
+  md_document:
+    variant: markdown_github
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(cache=TRUE)
+
+ids.t <- load.set(c("tragoedie,trauerspiel"))
+ids.c <- load.set(c("komoedie,lustspiel"))
+t.text <- load.text(levels(ids.t$id), tokens = TRUE)
+c.text <- load.text(levels(ids.c$id), tokens=TRUE)
+```
+
+Analysing word correlations with genres requires to have loaded all the relevant texts. Please see [this page](Loading-Texts) on how to do that. We will assume here that we have two separate data.frames, one containing the texts of tragedies, and one containing the texts of comedies.
+
+First, we'll count word frequencies.
+
+```{r}
+t.freq <- frequencytable(t.text, names=TRUE)
+c.freq <- frequencytable(c.text, names=TRUE)
+```
+
+This creates two matrices, containing the word frequencies for both corpora.
