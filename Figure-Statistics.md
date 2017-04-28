@@ -1,4 +1,4 @@
-We're assuming here that we have loaded some texts using `load.text()`, and that this text is stored as a data.frame in the variable `text`.
+We're assuming here that we have loaded some texts using `load.text()`, and that this text is stored as a data.frame in the variable `text`. For this example, we have loaded Emilia Galotti and Romeo und Julia, both coming from the TextGrid repository.
 
 Who's talking how much?
 -----------------------
