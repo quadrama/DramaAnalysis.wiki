@@ -1,18 +1,7 @@
----
-title: "Figure Statistics"
-author: "Nils Reiter"
-date: "28/04/2017"
-output: 
-  md_document:
-    variant: markdown_github
----
+Figure Statistics
+=================
 
-# Figure Statistics
-
-
-
-
-```r
+``` r
 # Calculate figure statistics (e.g., number of tokens, types, etc.)
 fstat <- figure.statistics(text, names=TRUE, normalize=FALSE)
 
@@ -26,4 +15,4 @@ b <- barplot(mat$values,col=qd.colors)
 text(x=b,y=t(mat$cs+(mat$values/2)),labels=t(substr(mat$labels,0,20)))
 ```
 
-![plot of chunk unnamed-chunk-1](figure/unnamed-chunk-1-1.png)
+![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-1-1.png)
