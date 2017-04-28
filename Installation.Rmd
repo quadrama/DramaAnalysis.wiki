@@ -11,7 +11,9 @@ The most tricky thing (at least on Windows) is the installation and configuratio
 ## Verification
 Once you think you have installed the package, you can run
 ```{r}
+
 library(DramaAnalysis)
+
 setup()
 
 ## Apr 28, 2017 10:41:45 AM de.unistuttgart.ims.drama.data.DataLoader loadConfig
