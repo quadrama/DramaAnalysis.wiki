@@ -24,13 +24,19 @@ We're assuming here that we have loaded some texts using `load.text()`, and that
 First, we calculate figure statistics. 
 ```{r}
 fstat <- figure.statistics(text, names=TRUE, normalize=FALSE)
-fstat
+summary(fstat)
 ```
+This figure statistics table already contains all the information we need and can be inspected and analysed directly. The remaining steps are only needed if you want to plot this information as a stacked bar chart.
 
 ```{r}
 # Create a matrix
 mat <- figurematrix(fstat)
+mat
+```
 
+`mat` is a list containing three things: `values` is a matrix storing the number of tokens a figure speaks, `labels` contains the names of figures corresponding to the respective cell in `values` and `cs` contains summed token numbers, such that the entries can be stacked.
+
+```{r}
 # Plot a stacked bar plot
 b <- barplot(mat$values,col=qd.colors)
 
