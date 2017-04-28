@@ -1,7 +1,7 @@
 %.md: %.Rmd
 	Rscript -e "library(rmarkdown); render('$<')"
 	
-all: Figure-Statistics.md Loading-Texts.md
+all: Figure-Statistics.md Loading-Texts.md Installation.md
 
 clean: 
 	rm -r *_files
