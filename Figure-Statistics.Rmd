@@ -31,7 +31,8 @@ This figure statistics table already contains all the information we need and ca
 ```{r}
 # Create a matrix
 mat <- figurematrix(fstat)
-mat
+summary(mat)
+head(mat$values,5)
 ```
 
 `mat` is a list containing three things: `values` is a matrix storing the number of tokens a figure speaks, `labels` contains the names of figures corresponding to the respective cell in `values` and `cs` contains summed token numbers, such that the entries can be stacked.

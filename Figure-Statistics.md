@@ -40,168 +40,24 @@ This figure statistics table already contains all the information we need and ca
 ``` r
 # Create a matrix
 mat <- figurematrix(fstat)
-mat
+summary(mat)
 ```
 
-    ## $values
-    ##       rksp.0 vndf.0
-    ##  [1,]   5660   5585
-    ##  [2,]   5553   5112
-    ##  [3,]   2962   3322
-    ##  [4,]   2775   2897
-    ##  [5,]   2363   2749
-    ##  [6,]   2040   2171
-    ##  [7,]   1133   1393
-    ##  [8,]    764    954
-    ##  [9,]    678    737
-    ## [10,]    623    654
-    ## [11,]    366    397
-    ## [12,]    203    338
-    ## [13,]    106    305
-    ## [14,]     97    278
-    ## [15,]     42    268
-    ## [16,]     NA    247
-    ## [17,]     NA    200
-    ## [18,]     NA    136
-    ## [19,]     NA    115
-    ## [20,]     NA     81
-    ## [21,]     NA     80
-    ## [22,]     NA     71
-    ## [23,]     NA     64
-    ## [24,]     NA     63
-    ## [25,]     NA     62
-    ## [26,]     NA     56
-    ## [27,]     NA     49
-    ## [28,]     NA     31
-    ## [29,]     NA     30
-    ## [30,]     NA     22
-    ## [31,]     NA     18
-    ## [32,]     NA     16
-    ## [33,]     NA     14
-    ## [34,]     NA     13
-    ## [35,]     NA     10
-    ## [36,]     NA      2
-    ## [37,]     NA      2
-    ## [38,]     NA     NA
-    ## 
-    ## $labels
-    ##       rksp.0                               
-    ##  [1,] "Marinelli, Kammerherr des Prinzen." 
-    ##  [2,] "DER PRINZ"                          
-    ##  [3,] "ORSINA"                             
-    ##  [4,] "Odoardo,"                           
-    ##  [5,] "Emilia Galotti."                    
-    ##  [6,] "Claudia Galotti, Eltern der Emilia."
-    ##  [7,] "APPIANI"                            
-    ##  [8,] "Conti, Maler."                      
-    ##  [9,] "Angelo, und einige Bediente."       
-    ## [10,] "ODOARDO GALOTTI"                    
-    ## [11,] "PIRRO"                              
-    ## [12,] "BATTISTA"                           
-    ## [13,] "CAMILLO ROTA"                       
-    ## [14,] "CLAUDIA GALOTTI"                    
-    ## [15,] "DER KAMMERDIENER"                   
-    ## [16,] NA                                   
-    ## [17,] NA                                   
-    ## [18,] NA                                   
-    ## [19,] NA                                   
-    ## [20,] NA                                   
-    ## [21,] NA                                   
-    ## [22,] NA                                   
-    ## [23,] NA                                   
-    ## [24,] NA                                   
-    ## [25,] NA                                   
-    ## [26,] NA                                   
-    ## [27,] NA                                   
-    ## [28,] NA                                   
-    ## [29,] NA                                   
-    ## [30,] NA                                   
-    ## [31,] NA                                   
-    ## [32,] NA                                   
-    ## [33,] NA                                   
-    ## [34,] NA                                   
-    ## [35,] NA                                   
-    ## [36,] NA                                   
-    ## [37,] NA                                   
-    ##       vndf.0                                                             
-    ##  [1,] "Romeo, Montagues Sohn"                                            
-    ##  [2,] "Julia, Capulets Tochter"                                          
-    ##  [3,] "LORENZO"                                                          
-    ##  [4,] "WÄRTERIN"                                                         
-    ##  [5,] "Capulet, Häupter zweier Häuser, welche in Zwist mit einander sind"
-    ##  [6,] "Mercutio, Verwandter des Prinzen und Romeos Freund"               
-    ##  [7,] "Benvolio, Montagues Neffe und Romeos Freund"                      
-    ##  [8,] "Gräfin Capulet"                                                   
-    ##  [9,] "Ein Page des Paris"                                               
-    ## [10,] "Escalus, Prinz von Verona"                                        
-    ## [11,] "Tybalt, Neffe der Gräfin Capulet"                                 
-    ## [12,] "Montague"                                                         
-    ## [13,] "Peter"                                                            
-    ## [14,] "Balthasar, Romeos Diener"                                         
-    ## [15,] "Simson"                                                           
-    ## [16,] "DER BEDIENTE"                                                     
-    ## [17,] "Gregorio, Bediente Capulets"                                      
-    ## [18,] "ERSTER WÄCHTER"                                                   
-    ## [19,] "MARCUS"                                                           
-    ## [20,] "ERSTER BEDIENTE"                                                  
-    ## [21,] "Abraham, Bedienter Montagues"                                     
-    ## [22,] "ZWEITER MUSIKANT"                                                 
-    ## [23,] "EIN BÜRGER"                                                       
-    ## [24,] "Ein Apotheker"                                                    
-    ## [25,] "ERSTER MUSIKANT"                                                  
-    ## [26,] "Gräfin Montague"                                                  
-    ## [27,] "ZWEITER BEDIENTE"                                                 
-    ## [28,] "DRITTER WÄCHTER"                                                  
-    ## [29,] "ZWEITER CAPULET"                                                  
-    ## [30,] "ERSTER WÄRTER"                                                    
-    ## [31,] ""                                                                 
-    ## [32,] "ERSTE BEDIENTE"                                                   
-    ## [33,] "DRITTER MUSIKANT"                                                 
-    ## [34,] "ZWEITER WÄCHTER"                                                  
-    ## [35,] "WÄCHTER"                                                          
-    ## [36,] "Drei Musikanten"                                                  
-    ## [37,] "WÄRTRERIN"                                                        
-    ## 
-    ## $cs
-    ##       rksp.0 vndf.0
-    ##  [1,]      0      0
-    ##  [2,]   5660   5585
-    ##  [3,]  11213  10697
-    ##  [4,]  14175  14019
-    ##  [5,]  16950  16916
-    ##  [6,]  19313  19665
-    ##  [7,]  21353  21836
-    ##  [8,]  22486  23229
-    ##  [9,]  23250  24183
-    ## [10,]  23928  24920
-    ## [11,]  24551  25574
-    ## [12,]  24917  25971
-    ## [13,]  25120  26309
-    ## [14,]  25226  26614
-    ## [15,]  25323  26892
-    ## [16,]  25365  27160
-    ## [17,]     NA  27407
-    ## [18,]     NA  27607
-    ## [19,]     NA  27743
-    ## [20,]     NA  27858
-    ## [21,]     NA  27939
-    ## [22,]     NA  28019
-    ## [23,]     NA  28090
-    ## [24,]     NA  28154
-    ## [25,]     NA  28217
-    ## [26,]     NA  28279
-    ## [27,]     NA  28335
-    ## [28,]     NA  28384
-    ## [29,]     NA  28415
-    ## [30,]     NA  28445
-    ## [31,]     NA  28467
-    ## [32,]     NA  28485
-    ## [33,]     NA  28501
-    ## [34,]     NA  28515
-    ## [35,]     NA  28528
-    ## [36,]     NA  28538
-    ## [37,]     NA  28540
-    ## [38,]     NA  28542
+    ##        Length Class  Mode     
+    ## values 76     -none- numeric  
+    ## labels 74     -none- character
+    ## cs     76     -none- numeric
+
+``` r
+head(mat$values,5)
+```
+
+    ##      rksp.0 vndf.0
+    ## [1,]   5660   5585
+    ## [2,]   5553   5112
+    ## [3,]   2962   3322
+    ## [4,]   2775   2897
+    ## [5,]   2363   2749
 
 `mat` is a list containing three things: `values` is a matrix storing the number of tokens a figure speaks, `labels` contains the names of figures corresponding to the respective cell in `values` and `cs` contains summed token numbers, such that the entries can be stacked.
 
