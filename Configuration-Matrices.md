@@ -1,5 +1,6 @@
 -   [Matrices](#matrices)
 -   [Copresence](#copresence)
+    -   [Graph Export](#graph-export)
 
 Matrices
 --------
@@ -80,7 +81,10 @@ This creates a basic configuration matrix, but instead of just containing the pr
 We can use this easily to create a stacked bar chart, showing the distribution visually (you probably need a color palette with more than ten colors ... )
 
 ``` r
-barplot(c$matrix, legend.text = c$figure, args.legend = list(cex=0.5), col=qd.colors)
+barplot(c$matrix, 
+        legend.text = c$figure, # legend text
+        args.legend = list(cex=0.5), # smaller text in legend
+        col=qd.colors)
 ```
 
 ![](Configuration-Matrices_files/figure-markdown_github/unnamed-chunk-2-1.png)
@@ -113,7 +117,10 @@ c$matrix
     ## 4921 5517 4337 6153 4437
 
 ``` r
-barplot(c$matrix, legend.text = c$figure, args.legend = list(cex=0.5), col=qd.colors)
+barplot(c$matrix, 
+        legend.text=c$figure, # set legend text
+        args.legend=list(cex=0.5), # smaller font in legend
+        col=qd.colors)
 ```
 
 ![](Configuration-Matrices_files/figure-markdown_github/unnamed-chunk-3-1.png)
@@ -168,7 +175,11 @@ require(igraph)
     ##     union
 
 ``` r
-g <- graph_from_adjacency_matrix(rksp.0.co, weighted = TRUE, mode="undirected", diag=FALSE)
+g <- graph_from_adjacency_matrix(rksp.0.co, 
+                                 weighted=TRUE, # weighted graph
+                                 mode="undirected", # no direction
+                                 diag=FALSE # no looping edges
+                                )
 
 # We first calculate a "nice" layout
 lay <- layout_nicely(g)
@@ -186,3 +197,34 @@ plot.igraph(g,
 ```
 
 ![](Configuration-Matrices_files/figure-markdown_github/unnamed-chunk-7-1.png)
+
+### Graph Export
+
+As a final step, one might want to further work on the graph using [Gephi](https://gephi.org), or other tools. In order to do so, one can export the graph into an appropriate file:
+
+``` r
+write_graph(g, 
+            "rksp.0.gml",
+            format="graphml")
+```
+
+This results in a file called `rksp.0.gml`, that starts similarly as this:
+
+``` xml
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns
+         http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+<!-- Created by igraph -->
+  <key id="v_name" for="node" attr.name="name" attr.type="string"/>
+  <key id="e_weight" for="edge" attr.name="weight" attr.type="double"/>
+  <graph id="G" edgedefault="undirected">
+    <node id="n0">
+      <data key="v_name">DER KAMMERDIENER</data>
+    </node>
+    <node id="n1">
+      <data key="v_name">DER PRINZ</data>
+    </node>
+    ...
+```
