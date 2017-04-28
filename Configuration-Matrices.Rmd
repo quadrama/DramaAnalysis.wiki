@@ -3,11 +3,12 @@ output:
   md_document:
     variant: markdown_github
     toc: true
+bibliography: bibliography.bib
 ---
 
 ## Matrices
 
-As configuration matrices are dependent on information about acts and scenes, we need to load the texts in such a way that this information is present. The function `load.text2()` does exactly that.  Alternatively, one can use the dataset `rksp.0.mtext`.
+As configuration matrices [@Pfister:1988aa] are dependent on information about acts and scenes, we need to load the texts in such a way that this information is present. The function `load.text2()` does exactly that.  Alternatively, one can use the dataset `rksp.0.mtext`.
 
 ```{r setup}
 library(DramaAnalysis)
@@ -100,11 +101,11 @@ plot.igraph(g,
 As a final step, one might want to further work on the graph using [Gephi](https://gephi.org), or other tools. In order to do so, one can export the graph into an appropriate file:
 ```{r}
 write_graph(g, 
-            "rksp.0.gml",
+            "rksp.0.graphml",
             format="graphml")
 ```
 
-This results in a file called `rksp.0.gml`, that starts similarly as this:
+This results in a file called `rksp.0.graphml`, that starts similarly as this:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <graphml xmlns="http://graphml.graphdrawing.org/xmlns"
@@ -123,3 +124,7 @@ This results in a file called `rksp.0.gml`, that starts similarly as this:
     </node>
     ...
 ```
+
+This file can be opened with Gephi.
+
+## References

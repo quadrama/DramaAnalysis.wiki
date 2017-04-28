@@ -1,11 +1,12 @@
 -   [Matrices](#matrices)
 -   [Copresence](#copresence)
     -   [Graph Export](#graph-export)
+-   [References](#references)
 
 Matrices
 --------
 
-As configuration matrices are dependent on information about acts and scenes, we need to load the texts in such a way that this information is present. The function `load.text2()` does exactly that. Alternatively, one can use the dataset `rksp.0.mtext`.
+As configuration matrices (Pfister 1988) are dependent on information about acts and scenes, we need to load the texts in such a way that this information is present. The function `load.text2()` does exactly that. Alternatively, one can use the dataset `rksp.0.mtext`.
 
 ``` r
 library(DramaAnalysis)
@@ -204,11 +205,11 @@ As a final step, one might want to further work on the graph using [Gephi](https
 
 ``` r
 write_graph(g, 
-            "rksp.0.gml",
+            "rksp.0.graphml",
             format="graphml")
 ```
 
-This results in a file called `rksp.0.gml`, that starts similarly as this:
+This results in a file called `rksp.0.graphml`, that starts similarly as this:
 
 ``` xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -228,3 +229,10 @@ This results in a file called `rksp.0.gml`, that starts similarly as this:
     </node>
     ...
 ```
+
+This file can be opened with Gephi.
+
+References
+----------
+
+Pfister, Manfred. 1988. *The Theory and Analysis of Drama*. Translated by John Halliday. European Studies in English Literature. Cambridge University Press.
