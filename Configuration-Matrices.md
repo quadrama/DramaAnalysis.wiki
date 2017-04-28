@@ -169,8 +169,20 @@ require(igraph)
 
 ``` r
 g <- graph_from_adjacency_matrix(rksp.0.co, weighted = TRUE, mode="undirected", diag=FALSE)
+
+# We first calculate a "nice" layout
 lay <- layout_nicely(g)
-plot.igraph(g, layout=lay, vertex.label.cex=0.6, main="Co-Occurrence Network of Emilia Galotti", vertex.label.color="black", vertex.color=qd.colors[4], vertex.frame.color=NA, edge.width=E(g)$weight)
+
+# Now we plot
+plot.igraph(g, 
+            layout=lay, 
+            main="Co-Occurrence Network of Emilia Galotti",  # title
+            vertex.label.cex=0.6, # label size
+            vertex.label.color="black", # font color
+            vertex.color=qd.colors[4], # vertex color
+            vertex.frame.color=NA, # no vertex border
+            edge.width=E(g)$weight # edges are scaled according to their weight
+            )  
 ```
 
 ![](Configuration-Matrices_files/figure-markdown_github/unnamed-chunk-7-1.png)
