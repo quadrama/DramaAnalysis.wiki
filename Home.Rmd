@@ -11,6 +11,7 @@ Welcome to the DramaAnalysis wiki!
 This wiki shows what you can do with the DramaAnalysis package -- and how.
 
 The basics:
+
 - [Installation](Installation)
 - [Loading Texts](Loading-Texts)
 
@@ -25,3 +26,5 @@ This is not a general R introduction. Most guides can be copied and run as is, b
 - [How to Learn R](https://www.r-bloggers.com/how-to-learn-r-2/) on r-bloggers.com
 - [Humanities Data in R [@Arnold:2015aa]](http://www.springer.com/de/book/9783319207018)
 
+
+## References
