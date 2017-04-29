@@ -5,7 +5,6 @@ output:
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(cache=TRUE)
 
 ids.t <- load.set(c("tragoedie,trauerspiel"))
 ids.c <- load.set(c("komoedie,lustspiel"))
