@@ -3,7 +3,7 @@
     -   [Graph Export](#graph-export)
 -   [References](#references)
 
-*Tested on the following versions: 0.4.2.*
+> Tested on the following versions: 0.4.2.
 
 Matrices
 --------
