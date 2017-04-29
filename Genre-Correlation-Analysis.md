@@ -1,0 +1,109 @@
+Learning correlations with genres
+---------------------------------
+
+``` r
+ids.t <- load.set(c("tragoedie,trauerspiel"))
+ids.c <- load.set(c("komoedie,lustspiel"))
+
+# remove ids present in both sets
+isect <- intersect(ids.t$id, ids.c$id)
+ids.t <- ids.t[! ids.t$id %in% isect,1]
+ids.c <- ids.c[! ids.c$id %in% isect,1]
+
+
+t.text <- load.text(levels(ids.t), tokens = TRUE)
+c.text <- load.text(levels(ids.c), tokens=TRUE)
+all.text <- rbind(t.text, c.text)
+```
+
+Analysing word correlations with genres requires to have loaded all the relevant texts. Please see [this page](Loading-Texts) on how to do that. We will assume here that we have two separate data.frames, one containing the texts of tragedies, and one containing the texts of comedies.
+
+First, we'll count word frequencies.
+
+``` r
+all.freq <- frequencytable(all.text, names=TRUE)
+
+# create a factor that contains the target assignments
+outcomes <- factor(c(
+  rep("T", length(ids.t)),
+  rep("C", length(ids.c))
+))
+
+p <- corr.analysis(all.freq, outcomes)
+
+wf_comedy <- head(p, 50)$word
+wf_comedy
+```
+
+    ##  [1] "gar"          "Frauenzimmer" "Ja"           "recht"       
+    ##  [5] "ja"           "machen"       "gut"          "Ihnen"       
+    ##  [9] "lieber"       "sagen"        "haben"        "bekommen"    
+    ## [13] "sehr"         "gesagt"       "aber"         "Jungfer"     
+    ## [17] "wissen"       "Ihrer"        "Ihre"         "wäre"        
+    ## [21] "Aber"         "können"       "Einfall"      "eine"        
+    ## [25] "hat"          "wollen"       "andere"       "Ihrem"       
+    ## [29] "werden"       "so"           "eben"         "müssen"      
+    ## [33] "nehme"        "hätte"        "einer"        "anfangen"    
+    ## [37] "Leute"        "hübsch"       "nehmen"       "lassen"      
+    ## [41] "doch"         "Herr"         "darauf"       "gewissen"    
+    ## [45] "ganz"         "unserer"      "zufrieden"    "Frau"        
+    ## [49] "wahrhaftig"   "kennen"
+
+``` r
+wf_tragedy <- tail(p, 50)$word
+wf_tragedy
+```
+
+    ##  [1] "Angesicht" "Mauern"    "Dolch"     "Jammer"    "hin"      
+    ##  [6] "Schatten"  "Frucht"    "Die"       "lebend"    "deiner"   
+    ## [11] "Grimm"     "Schwert"   "des"       "Opfer"     "sah"      
+    ## [16] "Weh"       "Mit"       "Kraft"     "Leiche"    "Der"      
+    ## [21] "Stahl"     "Heer"      "Staub"     "Macht"     "Sonne"    
+    ## [26] "Meer"      "empor"     "Erde"      "Schmach"   "Felsen"   
+    ## [31] "Weg"       "Fluch"     "Zurück"    "ward"      "Grab"     
+    ## [36] "Dein"      "bricht"    "Antlitz"   "Sturm"     "mächtig"  
+    ## [41] "dein"      "Heil"      "Blut"      "Abgrund"   "Aug"      
+    ## [46] "Brust"     "Mörder"    "Mord"      "Haupt"     "Tod"
+
+Applying correlations to new texts
+----------------------------------
+
+``` r
+ids.kleist <- c("tg:r0n2.0", "tg:r0px.0", "tg:r0sb.0")
+
+kleist.text <- load.text(ids.kleist, tokens=TRUE)
+kleist.tendency <- cbind(
+  dictionary.statistics.single(kleist.text, wf_comedy,
+    bylist=list(kleist.text$drama), normalize.by.field = FALSE),
+  -dictionary.statistics.single(kleist.text, wf_tragedy,
+    bylist=list(kleist.text$drama), normalize.by.field = FALSE)[,2]
+)
+
+colnames(kleist.tendency) <- c("drama", "Comedy", "Tragedy")
+kleist.tendency
+```
+
+    ##    drama Comedy Tragedy
+    ## 1 r0n2.0    566    -228
+    ## 2 r0px.0    976    -157
+    ## 3 r0sb.0    613     -51
+
+Plotting this is straightforward
+
+``` r
+# we need some room left of the plot
+par(mar=c(10,5,3,3))
+# plot the comedy direction
+barplot(kleist.tendency[,2],
+horiz=T, # make a horizontal plot
+xlim=c(-800,800),  # leave room on the axis for the other direction
+names.arg=kleist.tendency$drama, # y axis names
+las=1,    # horizontal y axis
+col = qd.colors, # colors
+border=NA # no border around bars
+)
+barplot(kleist.tendency[,3], horiz=T, add=T, col=qd.colors, border=NA)
+text(c(300,-200),c(-1),labels=c("Komödie","Tragödie"),xpd=T)
+```
+
+![](Genre-Correlation-Analysis_files/figure-markdown_github/unnamed-chunk-4-1.png)
