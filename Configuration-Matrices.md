@@ -209,7 +209,7 @@ write_graph(g,
             format="graphml")
 ```
 
-This results in a file called `rksp.0.graphml`, that starts similarly as this:
+This results in a file called [`rksp.0.graphml`](rksp.0.graphml), that starts similarly as this:
 
 ``` xml
 <?xml version="1.0" encoding="UTF-8"?>

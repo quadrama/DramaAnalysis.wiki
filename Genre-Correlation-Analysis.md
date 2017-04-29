@@ -1,3 +1,6 @@
+-   [Learning correlations with genres](#learning-correlations-with-genres)
+-   [Applying correlations to new texts](#applying-correlations-to-new-texts)
+
 Learning correlations with genres
 ---------------------------------
 
@@ -93,16 +96,21 @@ Plotting this is straightforward
 ``` r
 # we need some room left of the plot
 par(mar=c(10,5,3,3))
+
 # plot the comedy direction
 barplot(kleist.tendency[,2],
-horiz=T, # make a horizontal plot
-xlim=c(-800,800),  # leave room on the axis for the other direction
-names.arg=kleist.tendency$drama, # y axis names
-las=1,    # horizontal y axis
-col = qd.colors, # colors
-border=NA # no border around bars
+  horiz=T, # make a horizontal plot
+  xlim=c(-800,800),  # leave room on the axis for the other direction
+  names.arg=kleist.tendency$drama, # y axis names
+  las=1,    # horizontal y axis
+  col = qd.colors, # colors
+  border=NA # no border around bars
 )
-barplot(kleist.tendency[,3], horiz=T, add=T, col=qd.colors, border=NA)
+barplot(kleist.tendency[,3], 
+        horiz=T, 
+        add=T, 
+        col=qd.colors, 
+        border=NA)
 text(c(300,-200),c(-1),labels=c("Komödie","Tragödie"),xpd=T)
 ```
 
