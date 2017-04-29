@@ -1,7 +1,7 @@
 -   [Learning correlations with genres](#learning-correlations-with-genres)
 -   [Applying correlations to new texts](#applying-correlations-to-new-texts)
 
-> Tested on versions: 0.4.1, 0.4.2.
+![0.4.1](https://img.shields.io/badge/v-0.4.1-blue.svg) ![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
 
 Learning correlations with genres
 ---------------------------------
@@ -26,7 +26,13 @@ Analysing word correlations with genres requires to have loaded all the relevant
 First, we'll count word frequencies.
 
 ``` r
-all.freq <- frequencytable(all.text, names=TRUE)
+all.freq <- frequencytable(all.text, 
+                           names=TRUE, 
+                           # only use nouns, full verbs and adjectives
+                           accepted.pos=c(postags$de$n, postags$de$vv, postags$de$adj), 
+                           column="Token.lemma" # count lemmas, not surface forms
+                          )
+all.freq <- t(scale(t(all.freq)))
 
 # create a factor that contains the target assignments
 outcomes <- factor(c(
@@ -40,35 +46,35 @@ wf_comedy <- head(p, 50)$word
 wf_comedy
 ```
 
-    ##  [1] "gar"          "Frauenzimmer" "Ja"           "recht"       
-    ##  [5] "ja"           "machen"       "gut"          "Ihnen"       
-    ##  [9] "lieber"       "sagen"        "haben"        "bekommen"    
-    ## [13] "sehr"         "gesagt"       "aber"         "Jungfer"     
-    ## [17] "wissen"       "Ihrer"        "Ihre"         "wäre"        
-    ## [21] "Aber"         "können"       "Einfall"      "eine"        
-    ## [25] "hat"          "wollen"       "andere"       "Ihrem"       
-    ## [29] "werden"       "so"           "eben"         "müssen"      
-    ## [33] "nehme"        "hätte"        "einer"        "anfangen"    
-    ## [37] "Leute"        "hübsch"       "nehmen"       "lassen"      
-    ## [41] "doch"         "Herr"         "darauf"       "gewissen"    
-    ## [45] "ganz"         "unserer"      "zufrieden"    "Frau"        
-    ## [49] "wahrhaftig"   "kennen"
+    ##  [1] "frauenzimmer"  "einfall"       "ehemann"       "jungfer"      
+    ##  [5] "vernünftig"    "leichtsinnig"  "jährlich"      "komisch"      
+    ##  [9] "mannsperson"   "allerliebster" "absehen"       "poetisch"     
+    ## [13] "einbilden"     "gewiß"         "vers"          "bettel"       
+    ## [17] "vortrefflich"  "meinetwegen"   "lustspiel"     "mißgünstig"   
+    ## [21] "fuhrwerk"      "teller"        "gelehrte"      "prügel"       
+    ## [25] "ankommen"      "auszahlen"     "kaufmann"      "Monsieur"     
+    ## [29] "stelldichein"  "nachtwächter"  "machen"        "kritiker"     
+    ## [33] "stande"        "fix"           "besehen"       "bedient"      
+    ## [37] "kaffee"        "einsehen"      "umgehen"       "gehsamsen"    
+    ## [41] "getrauen"      "historisch"    "witzig"        "glückwunsch"  
+    ## [45] "dresdner"      "gemüthlich"    "verpönen"      "jambe"        
+    ## [49] "spitzbube"     "junggeselle"
 
 ``` r
 wf_tragedy <- tail(p, 50)$word
 wf_tragedy
 ```
 
-    ##  [1] "Angesicht" "Mauern"    "Dolch"     "Jammer"    "hin"      
-    ##  [6] "Schatten"  "Frucht"    "Die"       "lebend"    "deiner"   
-    ## [11] "Grimm"     "Schwert"   "des"       "Opfer"     "sah"      
-    ## [16] "Weh"       "Mit"       "Kraft"     "Leiche"    "Der"      
-    ## [21] "Stahl"     "Heer"      "Staub"     "Macht"     "Sonne"    
-    ## [26] "Meer"      "empor"     "Erde"      "Schmach"   "Felsen"   
-    ## [31] "Weg"       "Fluch"     "Zurück"    "ward"      "Grab"     
-    ## [36] "Dein"      "bricht"    "Antlitz"   "Sturm"     "mächtig"  
-    ## [41] "dein"      "Heil"      "Blut"      "Abgrund"   "Aug"      
-    ## [46] "Brust"     "Mörder"    "Mord"      "Haupt"     "Tod"
+    ##  [1] "traum"     "auge"      "mächtig"   "beugen"    "werden"   
+    ##  [6] "flamme"    "treiben"   "fern"      "erheben"   "letzter"  
+    ## [11] "haß"       "feind"     "blick"     "nacht"     "schwach"  
+    ## [16] "dringen"   "gott"      "fest"      "schatten"  "seele"    
+    ## [21] "fluch"     "weg"       "kalt"      "licht"     "heil"     
+    ## [26] "glied"     "dunkel"    "abgrund"   "opfer"     "kraft"    
+    ## [31] "aug"       "mord"      "dein"      "sturm"     "sonne"    
+    ## [36] "tief"      "retten"    "stürzen"   "macht"     "sterben"  
+    ## [41] "schrecken" "mörder"    "brechen"   "erde"      "grab"     
+    ## [46] "leben"     "haupt"     "blut"      "brust"     "tod"
 
 Applying correlations to new texts
 ----------------------------------
@@ -89,9 +95,9 @@ kleist.tendency
 ```
 
     ##    drama Comedy Tragedy
-    ## 1 r0n2.0    566    -228
-    ## 2 r0px.0    976    -157
-    ## 3 r0sb.0    613     -51
+    ## 1 r0n2.0      8    -337
+    ## 2 r0px.0     12    -347
+    ## 3 r0sb.0     33    -114
 
 Plotting this is straightforward
 

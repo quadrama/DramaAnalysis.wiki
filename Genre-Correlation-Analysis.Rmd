@@ -5,7 +5,8 @@ output:
     toc: true
 ---
 
-> Tested on versions: 0.4.1, 0.4.2.
+![0.4.1](https://img.shields.io/badge/v-0.4.1-blue.svg)
+![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
 
 
 ```{r setup, include=FALSE}
@@ -35,7 +36,13 @@ Analysing word correlations with genres requires to have loaded all the relevant
 First, we'll count word frequencies.
 
 ```{r}
-all.freq <- frequencytable(all.text, names=TRUE)
+all.freq <- frequencytable(all.text, 
+                           names=TRUE, 
+                           # only use nouns, full verbs and adjectives
+                           accepted.pos=c(postags$de$n, postags$de$vv, postags$de$adj), 
+                           column="Token.lemma" # count lemmas, not surface forms
+                          )
+all.freq <- t(scale(t(all.freq)))
 
 # create a factor that contains the target assignments
 outcomes <- factor(c(
