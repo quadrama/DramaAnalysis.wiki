@@ -158,7 +158,7 @@ axis(2, at = seq(0,1,length.out = length(c$figure)), labels = c$figure, las=1)
 
 ![](Configuration-Matrices_files/figure-markdown_github/unnamed-chunk-6-1.png)
 
-... or even a co-occurrence network, using the package `igraph`:
+... or even a co-occurrence network, using the package `igraph` ((Arnold and Tilton 2015) has a nice introduction on igraph for literary networks):
 
 ``` r
 require(igraph)
@@ -236,5 +236,7 @@ This file can be opened with Gephi.
 
 References
 ----------
+
+Arnold, Taylor, and Lauren Tilton. 2015. *Humanities Data in R*. Springer International Publishing. doi:[10.1007/978-3-319-20702-5](https://doi.org/10.1007/978-3-319-20702-5).
 
 Pfister, Manfred. 1988. *The Theory and Analysis of Drama*. Translated by John Halliday. European Studies in English Literature. Cambridge University Press.
