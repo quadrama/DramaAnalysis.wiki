@@ -4,6 +4,8 @@
     -   [Bar plot by figure](#bar-plot-by-figure)
     -   [Bar plot by field](#bar-plot-by-field)
 
+> Tested on versions: 0.4.1, 0.4.2.
+
 *This page describes how to do a word field analysis by figure or text. It assumes that the text has been loaded somehow and that the package `DramaAnalysis` has been loaded.*
 
 A word field is basically of a list of words that belong to a common theme / topic / semantic group.

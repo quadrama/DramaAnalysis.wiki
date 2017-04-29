@@ -6,7 +6,7 @@ output:
 bibliography: bibliography.bib
 ---
 
-> Tested on the following versions: 0.4.2.
+> Tested on version: 0.4.2.
 
 ## Matrices
 

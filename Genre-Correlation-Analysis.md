@@ -1,6 +1,8 @@
 -   [Learning correlations with genres](#learning-correlations-with-genres)
 -   [Applying correlations to new texts](#applying-correlations-to-new-texts)
 
+> Tested on versions: 0.4.1, 0.4.2.
+
 Learning correlations with genres
 ---------------------------------
 

@@ -5,6 +5,9 @@ output:
     toc: true
 ---
 
+> Tested on versions: 0.4.1, 0.4.2.
+
+
 ```{r setup, include=FALSE}
 require(DramaAnalysis)
 setup()
