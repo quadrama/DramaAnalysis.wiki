@@ -4,7 +4,7 @@
     -   [Bar plot by figure](#bar-plot-by-figure)
     -   [Bar plot by field](#bar-plot-by-field)
 
-![0.4.1](https://img.shields.io/badge/version-0.4.1-blue.svg) ![0.4.2](https://img.shields.io/badge/version-0.4.2-blue.svg)
+![0.4.1](https://img.shields.io/badge/v-0.4.1-blue.svg) ![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
 
 *This page describes how to do a word field analysis by figure or text. It assumes that the text has been loaded somehow and that the package `DramaAnalysis` has been loaded.*
 

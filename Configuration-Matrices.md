@@ -3,7 +3,7 @@
     -   [Graph Export](#graph-export)
 -   [References](#references)
 
-![0.4.2](https://img.shields.io/badge/version-0.4.2-blue.svg)
+![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
 
 Matrices
 --------

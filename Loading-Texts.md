@@ -1,3 +1,5 @@
+![0.4.0](https://img.shields.io/badge/v-0.4.0-blue.svg) ![0.4.1](https://img.shields.io/badge/v-0.4.1-blue.svg) ![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
+
 Default Loading
 ---------------
 
