@@ -6,7 +6,7 @@ output:
 bibliography: bibliography.bib
 ---
 
-> Tested on version: 0.4.2.
+![0.4.2](https://img.shields.io/badge/version-0.4.2-blue.svg)
 
 ## Matrices
 

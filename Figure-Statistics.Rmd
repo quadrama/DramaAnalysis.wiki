@@ -4,8 +4,8 @@ output:
     variant: markdown_github
 ---
 
-![tested on 0.4.1](https://img.shields.io/badge/version-0.4.1-blue.svg)
-
+![0.4.1](https://img.shields.io/badge/version-0.4.1-blue.svg)
+![0.4.2](https://img.shields.io/badge/version-0.4.2-blue.svg)
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
