@@ -158,7 +158,7 @@ axis(2, at = seq(0,1,length.out = length(c$figure)), labels = c$figure, las=1)
 
 ![](Configuration-Matrices_files/figure-markdown_github/unnamed-chunk-6-1.png)
 
-... or even a co-occurrence network, using the package `igraph` ((Arnold and Tilton 2015) has a nice introduction on igraph for literary networks):
+... or even a co-occurrence network, using the package `igraph`. A nice introduction in igraph can be found in (Arnold and Tilton 2015), particularly for literary networks.
 
 ``` r
 require(igraph)
