@@ -1,5 +1,3 @@
--   [References](#references)
-
 Welcome to the DramaAnalysis wiki!
 
 This wiki shows what you can do with the DramaAnalysis package -- and how.
