@@ -76,9 +76,13 @@ This creates a basic configuration matrix, but instead of just containing the pr
 We can use this easily to create a stacked bar chart, showing the distribution visually (you probably need a color palette with more than ten colors ... )
 
 ``` r
+par(mar=c(2,2,2,10))
 barplot(c$matrix, 
         legend.text = c$figure, # legend text
-        args.legend = list(cex=0.5), # smaller text in legend
+        args.legend = list(cex=0.5, # legend font size
+                           x=7.5, # legend x position
+                           y=max(colSums(c$matrix)) # legend y pos
+                        ), 
         col=qd.colors)
 ```
 
@@ -110,9 +114,13 @@ c$matrix
     ## 4921 5517 4337 6153 4437
 
 ``` r
+par(mar=c(2,2,2,10))
 barplot(c$matrix, 
         legend.text=c$figure, # set legend text
-        args.legend=list(cex=0.5), # smaller font in legend
+        args.legend = list(cex=0.5, # legend font size
+                           x=7.5, # legend x position
+                           y=max(colSums(c$matrix)) # legend y pos
+                        ),
         col=qd.colors)
 ```
 
@@ -134,53 +142,29 @@ Creating a co-occurrence matrix is a simple matter of matrix multiplication:
 
 ``` r
 rksp.0.co <- c$matrix %*% t(c$matrix)
-rownames(rksp.0.co) <- c$figure
-colnames(rksp.0.co) <- c$figure
 rksp.0.co
 ```
 
-    ##                  DER KAMMERDIENER DER PRINZ Conti Marinelli CAMILLO ROTA
-    ## DER KAMMERDIENER                2         2     0         0            0
-    ## DER PRINZ                       2        17     2         9            1
-    ## Conti                           0         2     2         0            0
-    ## Marinelli                       0         9     0        19            0
-    ## CAMILLO ROTA                    0         1     0         0            1
-    ## CLAUDIA GALOTTI                 0         0     0         3            0
-    ## PIRRO                           0         0     0         1            0
-    ## ODOARDO GALOTTI                 0         2     0         4            0
-    ## Angelo                          0         0     0         1            0
-    ## EMILIA GALOTTI                  0         2     0         4            0
-    ## APPIANI                         0         0     0         2            0
-    ## BATTISTA                        0         1     0         3            0
-    ## ORSINA                          0         1     0         3            0
-    ##                  CLAUDIA GALOTTI PIRRO ODOARDO GALOTTI Angelo
-    ## DER KAMMERDIENER               0     0               0      0
-    ## DER PRINZ                      0     0               2      0
-    ## Conti                          0     0               0      0
-    ## Marinelli                      3     1               4      1
-    ## CAMILLO ROTA                   0     0               0      0
-    ## CLAUDIA GALOTTI               13     3               3      0
-    ## PIRRO                          3     4               1      1
-    ## ODOARDO GALOTTI                3     1              12      0
-    ## Angelo                         0     1               0      2
-    ## EMILIA GALOTTI                 3     0               2      0
-    ## APPIANI                        4     1               0      0
-    ## BATTISTA                       2     0               0      0
-    ## ORSINA                         1     0               3      0
-    ##                  EMILIA GALOTTI APPIANI BATTISTA ORSINA
-    ## DER KAMMERDIENER              0       0        0      0
-    ## DER PRINZ                     2       0        1      1
-    ## Conti                         0       0        0      0
-    ## Marinelli                     4       2        3      3
-    ## CAMILLO ROTA                  0       0        0      0
-    ## CLAUDIA GALOTTI               3       4        2      1
-    ## PIRRO                         0       1        0      0
-    ## ODOARDO GALOTTI               2       0        0      3
-    ## Angelo                        0       0        0      0
-    ## EMILIA GALOTTI                7       1        1      0
-    ## APPIANI                       1       5        0      0
-    ## BATTISTA                      1       0        4      0
-    ## ORSINA                        0       0        0      6
+    ##    1  2 3 10 13 15 16 18 19 26 27 46 66
+    ## 1  2  2 0  0  0  0  0  0  0  0  0  0  0
+    ## 2  2 17 2  9  1  0  0  2  0  2  0  1  1
+    ## 3  0  2 2  0  0  0  0  0  0  0  0  0  0
+    ## 10 0  9 0 19  0  3  1  4  1  4  2  3  3
+    ## 13 0  1 0  0  1  0  0  0  0  0  0  0  0
+    ## 15 0  0 0  3  0 13  3  3  0  3  4  2  1
+    ## 16 0  0 0  1  0  3  4  1  1  0  1  0  0
+    ## 18 0  2 0  4  0  3  1 12  0  2  0  0  3
+    ## 19 0  0 0  1  0  0  1  0  2  0  0  0  0
+    ## 26 0  2 0  4  0  3  0  2  0  7  1  1  0
+    ## 27 0  0 0  2  0  4  1  0  0  1  5  0  0
+    ## 46 0  1 0  3  0  2  0  0  0  1  0  4  0
+    ## 66 0  1 0  3  0  1  0  3  0  0  0  0  6
+
+``` r
+# add figure names
+rownames(rksp.0.co) <- c$figure
+colnames(rksp.0.co) <- c$figure
+```
 
 ### As Heatmap
 

@@ -32,9 +32,13 @@ This creates a basic configuration matrix, but instead of just containing the pr
 We can use this easily to create a stacked bar chart, showing the distribution visually (you probably need a color palette with more than ten colors ... )
 
 ```{r}
+par(mar=c(2,2,2,10))
 barplot(c$matrix, 
         legend.text = c$figure, # legend text
-        args.legend = list(cex=0.5), # smaller text in legend
+        args.legend = list(cex=0.5, # legend font size
+                           x=7.5, # legend x position
+                           y=max(colSums(c$matrix)) # legend y pos
+                        ), 
         col=qd.colors)
 ```
 
@@ -43,9 +47,13 @@ Since each act has a different length, it would be useful to normalize each bloc
 ```{r}
 c$matrix <- scale(c$matrix, center=FALSE, scale=colSums(c$matrix))
 c$matrix
+par(mar=c(2,2,2,10))
 barplot(c$matrix, 
         legend.text=c$figure, # set legend text
-        args.legend=list(cex=0.5), # smaller font in legend
+        args.legend = list(cex=0.5, # legend font size
+                           x=7.5, # legend x position
+                           y=max(colSums(c$matrix)) # legend y pos
+                        ),
         col=qd.colors)
 ```
 
@@ -62,9 +70,11 @@ c <- configuration(rksp.0.mtext, only.presence = TRUE, by="Scene")
 Creating a co-occurrence matrix is a simple matter of matrix multiplication:
 ```{r}
 rksp.0.co <- c$matrix %*% t(c$matrix)
+rksp.0.co
+
+# add figure names
 rownames(rksp.0.co) <- c$figure
 colnames(rksp.0.co) <- c$figure
-rksp.0.co
 ```
 
 ### As Heatmap
