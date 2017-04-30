@@ -110,7 +110,7 @@ par(mar=c(10,5,3,3))
 # plot the comedy direction
 barplot(kleist.tendency[,2],
   horiz=T, # make a horizontal plot
-  xlim=c(-800,800),  # leave room on the axis for the other direction
+  xlim=c(-100,100),  # leave room on the axis for the other direction
   names.arg=kleist.tendency$drama, # y axis names
   las=1,    # horizontal y axis
   col = qd.colors, # colors
@@ -121,7 +121,7 @@ barplot(kleist.tendency[,3],
         add=T, 
         col=qd.colors, 
         border=NA)
-text(c(300,-200),c(-1),labels=c("Komödie","Tragödie"),xpd=T)
+text(c(50,-50),c(-1),labels=c("Komödie","Tragödie"),xpd=T)
 ```
 
 ![](Genre-Correlation-Analysis_files/figure-markdown_github/unnamed-chunk-4-1.png)

@@ -1,9 +1,12 @@
+-   [Who's talking how much? (Tokens)](#whos-talking-how-much-tokens)
+-   [Who's talking how often? (Utterances)](#whos-talking-how-often-utterances)
+
 ![0.4.1](https://img.shields.io/badge/v-0.4.1-blue.svg) ![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
 
 We're assuming here that we have loaded some texts using `load.text()`, and that this text is stored as a data.frame in the variable `text`. For this example, we have loaded Emilia Galotti and Romeo und Julia, both coming from the TextGrid repository.
 
-Who's talking how much?
------------------------
+Who's talking how much? (Tokens)
+--------------------------------
 
 First, we calculate figure statistics.
 
@@ -88,3 +91,8 @@ text(x=b, y=t(head(mat$cs,top)+(head(mat$values,top)/2)),
 ```
 
 ![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-4-1.png)
+
+Who's talking how often? (Utterances)
+-------------------------------------
+
+So far, we have counted words.

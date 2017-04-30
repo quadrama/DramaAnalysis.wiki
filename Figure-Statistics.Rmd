@@ -2,6 +2,7 @@
 output: 
   md_document:
     variant: markdown_github
+    toc: true
 ---
 
 ![0.4.1](https://img.shields.io/badge/v-0.4.1-blue.svg)
@@ -17,7 +18,7 @@ text <- load.text(c("tg:rksp.0","tg:vndf.0"),tokens=TRUE)
 
 We're assuming here that we have loaded some texts using `load.text()`, and that this text is stored as a data.frame in the variable `text`. For this example, we have loaded Emilia Galotti and Romeo und Julia, both coming from the TextGrid repository.
 
-## Who's talking how much?
+## Who's talking how much? (Tokens)
 
 
 First, we calculate figure statistics. 
@@ -56,4 +57,17 @@ top <- 5
 # Add figure names (if needed/wanted)
 text(x=b, y=t(head(mat$cs,top)+(head(mat$values,top)/2)),
      labels=t(substr(head(mat$labels,top),0,20)))
+```
+
+## Who's talking how often? (Utterances)
+
+So far, we have counted words. Now we will turn to utterances, and their properties.
+
+First, we will use the function `utterance_statistics()` to extract numbers about utterances
+```{r}
+ustat <- utterance_statistics(text, 
+                              num.figures = 10, # include 10 figures per drama
+                              normalize.by.drama.length = FALSE # use absolute values
+                            )
+colnames(ustat)
 ```
