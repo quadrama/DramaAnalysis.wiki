@@ -14,10 +14,10 @@
       <data key="v_name">DER PRINZ</data>
     </node>
     <node id="n2">
-      <data key="v_name">Conti, Maler.</data>
+      <data key="v_name">Conti</data>
     </node>
     <node id="n3">
-      <data key="v_name">MARINELLI</data>
+      <data key="v_name">Marinelli</data>
     </node>
     <node id="n4">
       <data key="v_name">CAMILLO ROTA</data>
@@ -32,10 +32,10 @@
       <data key="v_name">ODOARDO GALOTTI</data>
     </node>
     <node id="n8">
-      <data key="v_name">ANGELO</data>
+      <data key="v_name">Angelo</data>
     </node>
     <node id="n9">
-      <data key="v_name">Emilia Galotti.</data>
+      <data key="v_name">EMILIA GALOTTI</data>
     </node>
     <node id="n10">
       <data key="v_name">APPIANI</data>

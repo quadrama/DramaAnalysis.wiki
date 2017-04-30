@@ -13,8 +13,10 @@ Matrices
 As configuration matrices (Pfister 1988) are dependent on information about acts and scenes, we need to load the texts in such a way that this information is present. The function `load.text2()` does exactly that. Alternatively, one can use the dataset `rksp.0.mtext`.
 
 ``` r
-library(DramaAnalysis)
+require(DramaAnalysis)
 ```
+
+    ## Loading required package: DramaAnalysis
 
     ## Loading required package: rJava
 
@@ -22,13 +24,6 @@ library(DramaAnalysis)
 
 ``` r
 data(rksp.0.mtext)
-
-# this is needed in order to fix some preprocessing isssues and have nicer names in the resulting plots
-levels(rksp.0.mtext$Speaker.figure_surface)[13] <- levels(rksp.0.mtext$Speaker.figure_surface)[12]
-levels(rksp.0.mtext$Speaker.figure_surface)[11] <- "MARINELLI"
-levels(rksp.0.mtext$Speaker.figure_surface)[6] <- levels(rksp.0.mtext$Speaker.figure_surface)[5]
-levels(rksp.0.mtext$Speaker.figure_surface)[1] <- "ANGELO"
-
 
 colnames(rksp.0.mtext)
 ```
@@ -70,11 +65,11 @@ c$matrix
 c$figure
 ```
 
-    ##  [1] CAMILLO ROTA     Conti, Maler.    DER KAMMERDIENER DER PRINZ       
-    ##  [5] MARINELLI        ANGELO           APPIANI          CLAUDIA GALOTTI 
-    ##  [9] Emilia Galotti.  ODOARDO GALOTTI  PIRRO            BATTISTA        
+    ##  [1] CAMILLO ROTA     Conti            DER KAMMERDIENER DER PRINZ       
+    ##  [5] Marinelli        Angelo           APPIANI          CLAUDIA GALOTTI 
+    ##  [9] EMILIA GALOTTI   ODOARDO GALOTTI  PIRRO            BATTISTA        
     ## [13] ORSINA          
-    ## 13 Levels: ANGELO APPIANI BATTISTA CAMILLO ROTA ... PIRRO
+    ## 13 Levels: Angelo APPIANI BATTISTA CAMILLO ROTA CLAUDIA GALOTTI ... PIRRO
 
 This creates a basic configuration matrix, but instead of just containing the presence or absence of a figure, it contains the number of spoken tokens for each act for each figure.
 

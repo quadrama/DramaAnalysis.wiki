@@ -13,15 +13,8 @@ bibliography: bibliography.bib
 As configuration matrices [@Pfister:1988aa] are dependent on information about acts and scenes, we need to load the texts in such a way that this information is present. The function `load.text2()` does exactly that.  Alternatively, one can use the dataset `rksp.0.mtext`.
 
 ```{r setup}
-library(DramaAnalysis)
+require(DramaAnalysis)
 data(rksp.0.mtext)
-
-# this is needed in order to fix some preprocessing isssues and have nicer names in the resulting plots
-levels(rksp.0.mtext$Speaker.figure_surface)[13] <- levels(rksp.0.mtext$Speaker.figure_surface)[12]
-levels(rksp.0.mtext$Speaker.figure_surface)[11] <- "MARINELLI"
-levels(rksp.0.mtext$Speaker.figure_surface)[6] <- levels(rksp.0.mtext$Speaker.figure_surface)[5]
-levels(rksp.0.mtext$Speaker.figure_surface)[1] <- "ANGELO"
-
 
 colnames(rksp.0.mtext)
 ```
