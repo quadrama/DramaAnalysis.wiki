@@ -100,6 +100,7 @@ stripchart(begin ~ figure, data=ustat,
            pch=20, # use a small bullet as symbol
            col=qd.colors # get nice colors
            )
+dev.off()
 ```
 
 Each dot in this plot represents one utterance, the x-axis is measured in character positions. This is not really intuitive, but the flow from left to right represents the flow of the text.

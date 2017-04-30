@@ -146,6 +146,13 @@ stripchart(begin ~ figure, data=ustat,
 
 ![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-8-1.png)
 
+``` r
+dev.off()
+```
+
+    ## null device 
+    ##           1
+
 Each dot in this plot represents one utterance, the x-axis is measured in character positions. This is not really intuitive, but the flow from left to right represents the flow of the text.
 
 Now it would be useful to include information on act/scene boundaries in this plot. This can be done by accessing the segmented text table. The first commands work just as before, with the exception of being applied to the variable `rksp.0.mtext`.
