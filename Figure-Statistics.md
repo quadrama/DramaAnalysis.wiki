@@ -1,5 +1,6 @@
 -   [Who's talking how much? (Tokens)](#whos-talking-how-much-tokens)
 -   [Who's talking how often? (Utterances)](#whos-talking-how-often-utterances)
+-   [When are figures talking?](#when-are-figures-talking)
 
 ![0.4.1](https://img.shields.io/badge/v-0.4.1-blue.svg) ![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
 
@@ -114,7 +115,49 @@ This creates a table with a single row for each utterance. We can now inspect th
 
 ``` r
 par(mar=c(10,2,2,2))
-boxplot(utterance_length ~ figure, data=ustat, las = 3, cex=0.5)
+boxplot(utterance_length ~ figure, # what do we want to correlate 
+        data=ustat, 
+        las = 3 # rotate axis labels
+      )
 ```
 
 ![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-6-1.png)
+
+When are figures talking?
+-------------------------
+
+While the above displays the *length* of utterances, we can also display the position of utterances, i.e., where in the text are they taking place?
+
+``` r
+par(mar=c(2,10,2,2))
+stripchart(begin ~ figure, data=ustat, 
+           las=1, # horizontal labels
+           pch=20, # use a small bullet as symbol
+           col=qd.colors # get nice colors
+           )
+```
+
+![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-7-1.png)
+
+Each dot in this plot represents one utterance, the x-axis is measured in character positions. This is not really intuitive, but the flow from left to right represents the flow of the text.
+
+Now it would be useful to include information on act/scene boundaries in this plot. This can be done by accessing the segmented text table. The first commands work just as before, with the exception of being applied to the variable `rksp.0.mtext`.
+
+``` r
+ustat <- utterance_statistics(rksp.0.mtext, 
+                              num.figures = 10, # include 10 figures per drama
+                              normalize.by.drama.length = FALSE # use absolute values
+                            )
+par(mar=c(2,10,2,2))
+stripchart(begin ~ figure, data=ustat, 
+           las=1, # horizontal labels
+           pch=20, # use a small bullet as symbol
+           col=qd.colors, # get nice colors
+           xaxt="n" # suppress the x axis
+           )
+
+# add vertical lines for act beginning
+abline(v=unique(rksp.0.mtext$begin.Act)[-1])
+```
+
+![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-8-1.png)
