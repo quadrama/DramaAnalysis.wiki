@@ -1,5 +1,7 @@
 -   [Matrices](#matrices)
 -   [Copresence](#copresence)
+    -   [As Heatmap](#as-heatmap)
+    -   [As Network](#as-network)
     -   [Graph Export](#graph-export)
 -   [References](#references)
 
@@ -141,6 +143,8 @@ rownames(rksp.0.co) <- c$figure
 colnames(rksp.0.co) <- c$figure
 ```
 
+### As Heatmap
+
 This can be visualised in a simple heat map:
 
 ``` r
@@ -160,6 +164,10 @@ axis(2, at = seq(0,1,length.out = length(c$figure)), labels = c$figure, las=1)
 ```
 
 ![](Configuration-Matrices_files/figure-markdown_github/unnamed-chunk-6-1.png)
+
+Apparently, Marinelli and Der Prinz have the most shared scenes. Marinelli also shares a scene with most other figures (vertical bar).
+
+### As Network
 
 ... or even a co-occurrence network, using the package `igraph`. A nice introduction in igraph can be found in (Arnold and Tilton 2015), particularly for literary networks.
 
