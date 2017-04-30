@@ -70,7 +70,8 @@ Obviously we would want to **normalize** according to the total number of spoken
 dstat <- dictionary.statistics.single(vndf.0.text,  # the text we want to process
                                       wordfield=wf_love, # the word field
                                       names=TRUE, # we want figure names instead of ids
-                                      normalize.by.figure = TRUE
+                                      normalize.by.figure = TRUE,
+                                      column = "Token.lemma"
                                       )
 dstat <- dstat[dstat$x>0,] # remove figures not using these words at all
 barplot(dstat$x, 
@@ -97,7 +98,8 @@ dstat <- dictionary.statistics(vndf.0.text,
                                baseurl = baseUrl, 
                                names = TRUE,
                                normalize.by.figure = TRUE,
-                               normalize.by.field = TRUE
+                               normalize.by.field = TRUE,
+                               column = "Token.lemma"
                             )
 colnames(dstat)       
 ```
