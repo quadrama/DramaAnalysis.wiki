@@ -130,3 +130,4 @@ stripchart(begin ~ figure, data=ustat,
 # add vertical lines for act beginning
 abline(v=unique(rksp.0.mtext$begin.Act)[-1])
 ```
+Please note that the information contained in this plot is very similar to the information in the [visual and relative configuration matrices](Configuration-Matrices)
