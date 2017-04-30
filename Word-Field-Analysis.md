@@ -4,7 +4,7 @@
     -   [Bar plot by figure](#bar-plot-by-figure)
     -   [Bar plot by field](#bar-plot-by-field)
 
-![0.4.1](https://img.shields.io/badge/v-0.4.1-blue.svg) ![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
+![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
 
 *This page describes how to do a word field analysis by figure or text. It assumes that the text has been loaded somehow and that the package `DramaAnalysis` has been loaded.*
 
@@ -33,7 +33,8 @@ The core of the word field analysis collecting statistics about a dictionary. Th
 ``` r
 dstat <- dictionary.statistics.single(vndf.0.text,  # the text we want to process
                                       wordfield=wf_love, # the word field
-                                      names=TRUE # we want figure names instead of ids
+                                      names=TRUE, # we want figure names instead of ids
+                                      column="Token.lemma" # we count lemmas instead of surface forms
                                       )
 summary(dstat)
 ```
@@ -42,9 +43,9 @@ summary(dstat)
     ##  vndf.0:35   WÄRTERIN    : 1   Min.   : 0.000  
     ##              Abraham     : 1   1st Qu.: 0.000  
     ##              Balthasar   : 1   Median : 0.000  
-    ##              Benvolio    : 1   Mean   : 2.686  
+    ##              Benvolio    : 1   Mean   : 2.743  
     ##              Graf Capulet: 1   3rd Qu.: 2.000  
-    ##              DER BEDIENTE: 1   Max.   :34.000  
+    ##              DER BEDIENTE: 1   Max.   :33.000  
     ##              (Other)     :29
 
 We can visualise these counts in a simple bar chart:

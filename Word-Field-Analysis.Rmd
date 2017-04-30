@@ -5,7 +5,6 @@ output:
     toc: true
 ---
 
-![0.4.1](https://img.shields.io/badge/v-0.4.1-blue.svg)
 ![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
 
 
@@ -37,7 +36,8 @@ The core of the word field analysis collecting statistics about a dictionary. Th
 ```{r}
 dstat <- dictionary.statistics.single(vndf.0.text,  # the text we want to process
                                       wordfield=wf_love, # the word field
-                                      names=TRUE # we want figure names instead of ids
+                                      names=TRUE, # we want figure names instead of ids
+                                      column="Token.lemma" # we count lemmas instead of surface forms
                                       )
 summary(dstat)
 ```
