@@ -39,8 +39,7 @@ First, we'll count word frequencies.
 all.freq <- frequencytable(all.text, 
                            names=TRUE, 
                            # only use nouns, full verbs and adjectives
-                           accepted.pos=c(postags$de$n, postags$de$vv, postags$de$adj), 
-                           column="Token.lemma" # count lemmas, not surface forms
+                           accepted.pos=c(postags$de$n, postags$de$vv, postags$de$adj)
                           )
 all.freq <- t(scale(t(all.freq)))
 
