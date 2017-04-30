@@ -5,27 +5,16 @@ output:
     toc: true
 ---
 
-![0.4.1](https://img.shields.io/badge/v-0.4.1-blue.svg)
 ![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 
-library(DramaAnalysis)
-setup()
+require(DramaAnalysis)
+
 data(rksp.0.text)
 data(rksp.0.mtext)
-
-# as long as figure assignment is not perfect, we need to correct this
-levels(rksp.0.text$Speaker.figure_surface)[13] <- levels(rksp.0.text$Speaker.figure_surface)[12]
-levels(rksp.0.text$Speaker.figure_surface)[6] <- levels(rksp.0.text$Speaker.figure_surface)[5]
-
-levels(rksp.0.mtext$Speaker.figure_surface)[13] <- levels(rksp.0.mtext$Speaker.figure_surface)[12]
-levels(rksp.0.mtext$Speaker.figure_surface)[6] <- levels(rksp.0.mtext$Speaker.figure_surface)[5]
-
-
 data(vndf.0.text)
-vndf.0.text$Speaker.figure_surface <- factor(vndf.0.text$Speaker.figure_surface)
 
 text <- rbind(rksp.0.text, vndf.0.text)
 

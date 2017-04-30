@@ -2,7 +2,7 @@
 -   [Who's talking how often? (Utterances)](#whos-talking-how-often-utterances)
 -   [When are figures talking?](#when-are-figures-talking)
 
-![0.4.1](https://img.shields.io/badge/v-0.4.1-blue.svg) ![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
+![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
 
 We're assuming here that we have loaded some texts using `load.text()`, and that this text is stored as a data.frame in the variable `text`. For this example, we have loaded Emilia Galotti and Romeo und Julia, both coming from the TextGrid repository.
 
@@ -16,30 +16,30 @@ fstat <- figure.statistics(text, names=TRUE, normalize=FALSE)
 summary(fstat)
 ```
 
-    ##     drama                             figure       tokens      
-    ##  rksp.0:13   Angelo, und einige Bediente.: 1   Min.   :   2.0  
-    ##  vndf.0:37   APPIANI                     : 1   1st Qu.:  57.5  
-    ##              BATTISTA                    : 1   Median : 257.5  
-    ##              CAMILLO ROTA                : 1   Mean   :1065.7  
-    ##              CLAUDIA GALOTTI             : 1   3rd Qu.:1328.0  
-    ##              Conti, Maler.               : 1   Max.   :5660.0  
-    ##              (Other)                     :44                   
-    ##      types          utterances     utterance_length_mean
-    ##  Min.   :   2.0   Min.   :  1.00   Min.   : 2.00        
-    ##  1st Qu.:  46.5   1st Qu.:  3.00   1st Qu.:15.82        
-    ##  Median : 140.0   Median : 11.50   Median :23.39        
-    ##  Mean   : 362.3   Mean   : 32.68   Mean   :24.76        
-    ##  3rd Qu.: 595.0   3rd Qu.: 49.50   3rd Qu.:31.62        
-    ##  Max.   :1767.0   Max.   :221.00   Max.   :59.32        
-    ##                                                         
-    ##  utterance_length_sd  first_begin        last_end          length     
-    ##  Min.   : 1.528      Min.   :   437   Min.   :  3768   Min.   :25365  
-    ##  1st Qu.:10.719      1st Qu.:  4870   1st Qu.: 75608   1st Qu.:26159  
-    ##  Median :28.367      Median : 28107   Median :128760   Median :28542  
-    ##  Mean   :28.738      Mean   : 52919   Mean   :105265   Mean   :27716  
-    ##  3rd Qu.:41.320      3rd Qu.:114484   3rd Qu.:144700   3rd Qu.:28542  
-    ##  Max.   :94.678      Max.   :147300   Max.   :152542   Max.   :28542  
-    ##  NA's   :9
+    ##     drama                figure       tokens            types        
+    ##  rksp.0:13   Angelo         : 1   Min.   :   2.00   Min.   :   2.00  
+    ##  vndf.0:35   APPIANI        : 1   1st Qu.:  62.75   1st Qu.:  48.75  
+    ##              BATTISTA       : 1   Median : 273.00   Median : 145.50  
+    ##              CAMILLO ROTA   : 1   Mean   :1123.06   Mean   : 379.81  
+    ##              CLAUDIA GALOTTI: 1   3rd Qu.:1579.00   3rd Qu.: 649.00  
+    ##              Conti          : 1   Max.   :5660.00   Max.   :1767.00  
+    ##              (Other)        :42                                      
+    ##    utterances     utterance_length_mean utterance_length_sd
+    ##  Min.   :  1.00   Min.   : 2.00         Min.   : 1.528     
+    ##  1st Qu.:  3.75   1st Qu.:15.94         1st Qu.:10.719     
+    ##  Median : 12.00   Median :23.91         Median :28.367     
+    ##  Mean   : 34.12   Mean   :25.46         Mean   :29.014     
+    ##  3rd Qu.: 50.25   3rd Qu.:32.07         3rd Qu.:41.900     
+    ##  Max.   :221.00   Max.   :59.32         Max.   :94.678     
+    ##                                         NA's   :7          
+    ##   first_begin        last_end          length     
+    ##  Min.   :   437   Min.   :  3768   Min.   :25365  
+    ##  1st Qu.:  4830   1st Qu.: 76521   1st Qu.:25365  
+    ##  Median : 27273   Median :129572   Median :28542  
+    ##  Mean   : 52028   Mean   :106552   Mean   :27682  
+    ##  3rd Qu.:123901   3rd Qu.:145428   3rd Qu.:28542  
+    ##  Max.   :147300   Max.   :152542   Max.   :28542  
+    ## 
 
 This figure statistics table already contains all the information we need and can be inspected and analysed directly. The remaining steps are only needed if you want to plot this information as a stacked bar chart.
 
@@ -50,9 +50,9 @@ summary(mat)
 ```
 
     ##        Length Class  Mode     
-    ## values 76     -none- numeric  
-    ## labels 74     -none- character
-    ## cs     76     -none- numeric
+    ## values 72     -none- numeric  
+    ## labels 70     -none- character
+    ## cs     72     -none- numeric
 
 ``` r
 head(mat$values,5)
@@ -61,8 +61,8 @@ head(mat$values,5)
     ##      rksp.0 vndf.0
     ## [1,]   5660   5585
     ## [2,]   5553   5112
-    ## [3,]   2962   3322
-    ## [4,]   2775   2897
+    ## [3,]   3398   3322
+    ## [4,]   2962   2917
     ## [5,]   2363   2749
 
 `mat` is a list containing three things: `values` is a matrix storing the number of tokens a figure speaks, `labels` contains the names of figures corresponding to the respective cell in `values` and `cs` contains summed token numbers, such that the entries can be stacked.
