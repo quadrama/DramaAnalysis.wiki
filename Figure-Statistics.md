@@ -16,28 +16,28 @@ summary(fstat)
 ```
 
     ##     drama                             figure       tokens      
-    ##  rksp.0:15                               : 1   Min.   :   2.0  
-    ##  vndf.0:37   Abraham, Bedienter Montagues: 1   1st Qu.:  60.5  
-    ##              Angelo, und einige Bediente.: 1   Median : 257.5  
-    ##              APPIANI                     : 1   Mean   :1036.7  
-    ##              Balthasar, Romeos Diener    : 1   3rd Qu.:1198.0  
-    ##              BATTISTA                    : 1   Max.   :5660.0  
-    ##              (Other)                     :46                   
-    ##      types          utterances    utterance_length_mean
-    ##  Min.   :   2.0   Min.   :  1.0   Min.   :  2.00       
-    ##  1st Qu.:  47.5   1st Qu.:  3.0   1st Qu.: 15.94       
-    ##  Median : 140.0   Median : 10.5   Median : 23.91       
-    ##  Mean   : 354.8   Mean   : 31.5   Mean   : 27.72       
-    ##  3rd Qu.: 495.0   3rd Qu.: 48.5   3rd Qu.: 33.47       
-    ##  Max.   :1767.0   Max.   :221.0   Max.   :155.75       
-    ##                                                        
+    ##  rksp.0:13   Angelo, und einige Bediente.: 1   Min.   :   2.0  
+    ##  vndf.0:37   APPIANI                     : 1   1st Qu.:  57.5  
+    ##              BATTISTA                    : 1   Median : 257.5  
+    ##              CAMILLO ROTA                : 1   Mean   :1065.7  
+    ##              CLAUDIA GALOTTI             : 1   3rd Qu.:1328.0  
+    ##              Conti, Maler.               : 1   Max.   :5660.0  
+    ##              (Other)                     :44                   
+    ##      types          utterances     utterance_length_mean
+    ##  Min.   :   2.0   Min.   :  1.00   Min.   : 2.00        
+    ##  1st Qu.:  46.5   1st Qu.:  3.00   1st Qu.:15.82        
+    ##  Median : 140.0   Median : 11.50   Median :23.39        
+    ##  Mean   : 362.3   Mean   : 32.68   Mean   :24.76        
+    ##  3rd Qu.: 595.0   3rd Qu.: 49.50   3rd Qu.:31.62        
+    ##  Max.   :1767.0   Max.   :221.00   Max.   :59.32        
+    ##                                                         
     ##  utterance_length_sd  first_begin        last_end          length     
     ##  Min.   : 1.528      Min.   :   437   Min.   :  3768   Min.   :25365  
-    ##  1st Qu.:11.332      1st Qu.:  4919   1st Qu.: 75088   1st Qu.:25365  
-    ##  Median :28.863      Median : 29306   Median :128674   Median :28542  
-    ##  Mean   :30.949      Mean   : 53536   Mean   :105136   Mean   :27626  
-    ##  3rd Qu.:45.670      3rd Qu.:106816   3rd Qu.:143375   3rd Qu.:28542  
-    ##  Max.   :99.975      Max.   :147300   Max.   :152542   Max.   :28542  
+    ##  1st Qu.:10.719      1st Qu.:  4870   1st Qu.: 75608   1st Qu.:26159  
+    ##  Median :28.367      Median : 28107   Median :128760   Median :28542  
+    ##  Mean   :28.738      Mean   : 52919   Mean   :105265   Mean   :27716  
+    ##  3rd Qu.:41.320      3rd Qu.:114484   3rd Qu.:144700   3rd Qu.:28542  
+    ##  Max.   :94.678      Max.   :147300   Max.   :152542   Max.   :28542  
     ##  NA's   :9
 
 This figure statistics table already contains all the information we need and can be inspected and analysed directly. The remaining steps are only needed if you want to plot this information as a stacked bar chart.
@@ -95,4 +95,26 @@ text(x=b, y=t(head(mat$cs,top)+(head(mat$values,top)/2)),
 Who's talking how often? (Utterances)
 -------------------------------------
 
-So far, we have counted words.
+So far, we have counted words. Now we will turn to utterances, and their properties.
+
+First, we will use the function `utterance_statistics()` to extract numbers about utterances
+
+``` r
+ustat <- utterance_statistics(rksp.0.text, 
+                              num.figures = 10, # include 10 figures per drama
+                              normalize.by.drama.length = FALSE # use absolute values
+                            )
+colnames(ustat)
+```
+
+    ## [1] "drama"            "figure"           "begin"           
+    ## [4] "drama_length"     "utterance_length"
+
+This creates a table with a single row for each utterance. We can now inspect the variance in utterance length
+
+``` r
+par(mar=c(10,2,2,2))
+boxplot(utterance_length ~ figure, data=ustat, las = 3, cex=0.5)
+```
+
+![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-6-1.png)

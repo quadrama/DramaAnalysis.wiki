@@ -13,7 +13,17 @@ knitr::opts_chunk$set(echo = TRUE)
 
 library(DramaAnalysis)
 setup()
-text <- load.text(c("tg:rksp.0","tg:vndf.0"),tokens=TRUE)
+data(rksp.0.text)
+
+# as long as figure assignment is not perfect, we need to correct this
+levels(rksp.0.text$Speaker.figure_surface)[13] <- levels(rksp.0.text$Speaker.figure_surface)[12]
+levels(rksp.0.text$Speaker.figure_surface)[6] <- levels(rksp.0.text$Speaker.figure_surface)[5]
+
+data(vndf.0.text)
+vndf.0.text$Speaker.figure_surface <- factor(vndf.0.text$Speaker.figure_surface)
+
+text <- rbind(rksp.0.text, vndf.0.text)
+
 ```
 
 We're assuming here that we have loaded some texts using `load.text()`, and that this text is stored as a data.frame in the variable `text`. For this example, we have loaded Emilia Galotti and Romeo und Julia, both coming from the TextGrid repository.
@@ -65,9 +75,16 @@ So far, we have counted words. Now we will turn to utterances, and their propert
 
 First, we will use the function `utterance_statistics()` to extract numbers about utterances
 ```{r}
-ustat <- utterance_statistics(text, 
+ustat <- utterance_statistics(rksp.0.text, 
                               num.figures = 10, # include 10 figures per drama
                               normalize.by.drama.length = FALSE # use absolute values
                             )
 colnames(ustat)
+```
+
+This creates a table with a single row for each utterance. We can now inspect the variance in utterance length
+
+```{r}
+par(mar=c(10,2,2,2))
+boxplot(utterance_length ~ figure, data=ustat, las = 3, cex=0.5)
 ```
