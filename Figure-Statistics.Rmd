@@ -18,9 +18,12 @@ require(DramaAnalysis)
 We're assuming here that we have loaded some texts using `load.text()`, and that this text is stored as a data.frame in the variable `text`. For this example, we have loaded Emilia Galotti and Romeo und Julia, both coming from the TextGrid repository. For demo purposes, one can use the data sets included in the package.
 
 ```{r}
+# Load Emilia Galotti
 data(rksp.0.text)
+# Load Romeo und Julia
 data(vndf.0.text)
 
+# make a joint table containing both
 text <- rbind(rksp.0.text, vndf.0.text)
 
 ```
