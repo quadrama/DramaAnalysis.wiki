@@ -101,7 +101,8 @@ g <- graph_from_adjacency_matrix(rksp.0.co,
                                 )
 
 # We first calculate a "nice" layout
-lay <- layout_nicely(g)
+#lay <- layout_nicely(g)
+lay <- layout_with_dh(g)
 
 # Now we plot
 plot.igraph(g, 
