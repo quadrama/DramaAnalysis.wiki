@@ -38,30 +38,14 @@ dstat <- dictionary.statistics.single(vndf.0.text,  # the text we want to proces
 summary(dstat)
 ```
 
-    ##     drama   
-    ##  vndf.0:37  
-    ##             
-    ##             
-    ##             
-    ##             
-    ##             
-    ##             
-    ##                                                                figure  
-    ##                                                                   : 1  
-    ##  Abraham, Bedienter Montagues                                     : 1  
-    ##  Balthasar, Romeos Diener                                         : 1  
-    ##  Benvolio, Montagues Neffe und Romeos Freund                      : 1  
-    ##  Capulet, Häupter zweier Häuser, welche in Zwist mit einander sind: 1  
-    ##  DER BEDIENTE                                                     : 1  
-    ##  (Other)                                                          :31  
-    ##        x         
-    ##  Min.   : 0.000  
-    ##  1st Qu.: 0.000  
-    ##  Median : 0.000  
-    ##  Mean   : 2.541  
-    ##  3rd Qu.: 1.000  
-    ##  Max.   :34.000  
-    ## 
+    ##     drama             figure         x         
+    ##  vndf.0:35   WÄRTERIN    : 1   Min.   : 0.000  
+    ##              Abraham     : 1   1st Qu.: 0.000  
+    ##              Balthasar   : 1   Median : 0.000  
+    ##              Benvolio    : 1   Mean   : 2.686  
+    ##              Graf Capulet: 1   3rd Qu.: 2.000  
+    ##              DER BEDIENTE: 1   Max.   :34.000  
+    ##              (Other)     :29
 
 We can visualise these counts in a simple bar chart:
 
