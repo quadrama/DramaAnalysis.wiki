@@ -15,6 +15,11 @@ As configuration matrices [@Pfister:1988aa] are dependent on information about a
 ```{r setup}
 library(DramaAnalysis)
 data(rksp.0.mtext)
+
+levels(rksp.0.mtext$Speaker.figure_surface)[13] <- levels(rksp.0.mtext$Speaker.figure_surface)[12]
+levels(rksp.0.mtext$Speaker.figure_surface)[6] <- levels(rksp.0.mtext$Speaker.figure_surface)[5]
+
+
 colnames(rksp.0.mtext)
 ```
 

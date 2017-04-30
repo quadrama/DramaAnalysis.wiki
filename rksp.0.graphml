@@ -23,34 +23,28 @@
       <data key="v_name">CAMILLO ROTA</data>
     </node>
     <node id="n5">
-      <data key="v_name">Claudia Galotti, Eltern der Emilia.</data>
+      <data key="v_name">CLAUDIA GALOTTI</data>
     </node>
     <node id="n6">
       <data key="v_name">PIRRO</data>
     </node>
     <node id="n7">
-      <data key="v_name">Odoardo,</data>
+      <data key="v_name">ODOARDO GALOTTI</data>
     </node>
     <node id="n8">
       <data key="v_name">Angelo, und einige Bediente.</data>
     </node>
     <node id="n9">
-      <data key="v_name">CLAUDIA GALOTTI</data>
-    </node>
-    <node id="n10">
       <data key="v_name">Emilia Galotti.</data>
     </node>
-    <node id="n11">
+    <node id="n10">
       <data key="v_name">APPIANI</data>
     </node>
-    <node id="n12">
+    <node id="n11">
       <data key="v_name">BATTISTA</data>
     </node>
-    <node id="n13">
+    <node id="n12">
       <data key="v_name">ORSINA</data>
-    </node>
-    <node id="n14">
-      <data key="v_name">ODOARDO GALOTTI</data>
     </node>
     <edge source="n0" target="n1">
       <data key="e_weight">2</data>
@@ -67,17 +61,17 @@
     <edge source="n1" target="n7">
       <data key="e_weight">2</data>
     </edge>
-    <edge source="n1" target="n10">
+    <edge source="n1" target="n9">
       <data key="e_weight">2</data>
+    </edge>
+    <edge source="n1" target="n11">
+      <data key="e_weight">1</data>
     </edge>
     <edge source="n1" target="n12">
       <data key="e_weight">1</data>
     </edge>
-    <edge source="n1" target="n13">
-      <data key="e_weight">1</data>
-    </edge>
     <edge source="n3" target="n5">
-      <data key="e_weight">2</data>
+      <data key="e_weight">3</data>
     </edge>
     <edge source="n3" target="n6">
       <data key="e_weight">1</data>
@@ -89,22 +83,16 @@
       <data key="e_weight">1</data>
     </edge>
     <edge source="n3" target="n9">
-      <data key="e_weight">1</data>
-    </edge>
-    <edge source="n3" target="n10">
       <data key="e_weight">4</data>
     </edge>
-    <edge source="n3" target="n11">
+    <edge source="n3" target="n10">
       <data key="e_weight">2</data>
+    </edge>
+    <edge source="n3" target="n11">
+      <data key="e_weight">3</data>
     </edge>
     <edge source="n3" target="n12">
       <data key="e_weight">3</data>
-    </edge>
-    <edge source="n3" target="n13">
-      <data key="e_weight">3</data>
-    </edge>
-    <edge source="n3" target="n14">
-      <data key="e_weight">1</data>
     </edge>
     <edge source="n5" target="n6">
       <data key="e_weight">3</data>
@@ -112,16 +100,16 @@
     <edge source="n5" target="n7">
       <data key="e_weight">3</data>
     </edge>
-    <edge source="n5" target="n10">
+    <edge source="n5" target="n9">
       <data key="e_weight">3</data>
     </edge>
-    <edge source="n5" target="n11">
+    <edge source="n5" target="n10">
       <data key="e_weight">4</data>
     </edge>
-    <edge source="n5" target="n12">
-      <data key="e_weight">1</data>
+    <edge source="n5" target="n11">
+      <data key="e_weight">2</data>
     </edge>
-    <edge source="n5" target="n13">
+    <edge source="n5" target="n12">
       <data key="e_weight">1</data>
     </edge>
     <edge source="n6" target="n7">
@@ -130,28 +118,19 @@
     <edge source="n6" target="n8">
       <data key="e_weight">1</data>
     </edge>
-    <edge source="n6" target="n11">
+    <edge source="n6" target="n10">
       <data key="e_weight">1</data>
     </edge>
-    <edge source="n7" target="n10">
+    <edge source="n7" target="n9">
       <data key="e_weight">2</data>
     </edge>
-    <edge source="n7" target="n13">
+    <edge source="n7" target="n12">
       <data key="e_weight">3</data>
     </edge>
-    <edge source="n7" target="n14">
+    <edge source="n9" target="n10">
       <data key="e_weight">1</data>
     </edge>
-    <edge source="n9" target="n12">
-      <data key="e_weight">1</data>
-    </edge>
-    <edge source="n10" target="n11">
-      <data key="e_weight">1</data>
-    </edge>
-    <edge source="n10" target="n12">
-      <data key="e_weight">1</data>
-    </edge>
-    <edge source="n13" target="n14">
+    <edge source="n9" target="n11">
       <data key="e_weight">1</data>
     </edge>
   </graph>

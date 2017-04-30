@@ -160,4 +160,4 @@ stripchart(begin ~ figure, data=ustat,
 abline(v=unique(rksp.0.mtext$begin.Act)[-1])
 ```
 
-![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-8-1.png) Please note that the information contained in this plot is very similar to the information in the [visual and relative configuration matrices](Configuration-Matrices)
+![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-8-1.png) Please note that the information contained in this plot is very similar to the information in the [visual and relative configuration matrices](Configuration-Matrices).
