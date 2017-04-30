@@ -4,6 +4,7 @@ output:
     variant: markdown_github
     toc: true
 ---
+![0.4.1](https://img.shields.io/badge/v-0.4.1-blue.svg)
 
 ![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
 
@@ -40,8 +41,7 @@ First, we'll count word frequencies.
 all.freq <- frequencytable(all.text, 
                            names=TRUE, 
                            # only use nouns, full verbs and adjectives
-                           accepted.pos=c(postags$de$n, postags$de$vv, postags$de$adj),
-                           column = "Token.lemma" # lemmas and not surface forms
+                           accepted.pos=c(postags$de$n, postags$de$vv, postags$de$adj)
                           )
 all.freq <- t(scale(t(all.freq)))
 
@@ -67,9 +67,9 @@ ids.kleist <- c("tg:r0n2.0", "tg:r0px.0", "tg:r0sb.0")
 kleist.text <- load.text(ids.kleist, tokens=TRUE)
 kleist.tendency <- cbind(
   dictionary.statistics.single(kleist.text, wf_comedy,
-    bylist=list(kleist.text$drama), normalize.by.field = FALSE, column = "Token.lemma"),
+    bylist=list(kleist.text$drama), normalize.by.field = FALSE),
   -dictionary.statistics.single(kleist.text, wf_tragedy,
-    bylist=list(kleist.text$drama), normalize.by.field = FALSE, column = "Token.lemma")[,2]
+    bylist=list(kleist.text$drama), normalize.by.field = FALSE)[,2]
 )
 
 colnames(kleist.tendency) <- c("drama", "Comedy", "Tragedy")

@@ -64,6 +64,7 @@ Creating a co-occurrence matrix is a simple matter of matrix multiplication:
 rksp.0.co <- c$matrix %*% t(c$matrix)
 rownames(rksp.0.co) <- c$figure
 colnames(rksp.0.co) <- c$figure
+rksp.0.co
 ```
 
 ### As Heatmap

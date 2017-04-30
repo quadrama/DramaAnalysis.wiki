@@ -136,7 +136,51 @@ Creating a co-occurrence matrix is a simple matter of matrix multiplication:
 rksp.0.co <- c$matrix %*% t(c$matrix)
 rownames(rksp.0.co) <- c$figure
 colnames(rksp.0.co) <- c$figure
+rksp.0.co
 ```
+
+    ##                  DER KAMMERDIENER DER PRINZ Conti Marinelli CAMILLO ROTA
+    ## DER KAMMERDIENER                2         2     0         0            0
+    ## DER PRINZ                       2        17     2         9            1
+    ## Conti                           0         2     2         0            0
+    ## Marinelli                       0         9     0        19            0
+    ## CAMILLO ROTA                    0         1     0         0            1
+    ## CLAUDIA GALOTTI                 0         0     0         3            0
+    ## PIRRO                           0         0     0         1            0
+    ## ODOARDO GALOTTI                 0         2     0         4            0
+    ## Angelo                          0         0     0         1            0
+    ## EMILIA GALOTTI                  0         2     0         4            0
+    ## APPIANI                         0         0     0         2            0
+    ## BATTISTA                        0         1     0         3            0
+    ## ORSINA                          0         1     0         3            0
+    ##                  CLAUDIA GALOTTI PIRRO ODOARDO GALOTTI Angelo
+    ## DER KAMMERDIENER               0     0               0      0
+    ## DER PRINZ                      0     0               2      0
+    ## Conti                          0     0               0      0
+    ## Marinelli                      3     1               4      1
+    ## CAMILLO ROTA                   0     0               0      0
+    ## CLAUDIA GALOTTI               13     3               3      0
+    ## PIRRO                          3     4               1      1
+    ## ODOARDO GALOTTI                3     1              12      0
+    ## Angelo                         0     1               0      2
+    ## EMILIA GALOTTI                 3     0               2      0
+    ## APPIANI                        4     1               0      0
+    ## BATTISTA                       2     0               0      0
+    ## ORSINA                         1     0               3      0
+    ##                  EMILIA GALOTTI APPIANI BATTISTA ORSINA
+    ## DER KAMMERDIENER              0       0        0      0
+    ## DER PRINZ                     2       0        1      1
+    ## Conti                         0       0        0      0
+    ## Marinelli                     4       2        3      3
+    ## CAMILLO ROTA                  0       0        0      0
+    ## CLAUDIA GALOTTI               3       4        2      1
+    ## PIRRO                         0       1        0      0
+    ## ODOARDO GALOTTI               2       0        0      3
+    ## Angelo                        0       0        0      0
+    ## EMILIA GALOTTI                7       1        1      0
+    ## APPIANI                       1       5        0      0
+    ## BATTISTA                      1       0        4      0
+    ## ORSINA                        0       0        0      6
 
 ### As Heatmap
 

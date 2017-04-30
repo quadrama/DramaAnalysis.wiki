@@ -1,6 +1,8 @@
 -   [Learning correlations with genres](#learning-correlations-with-genres)
 -   [Applying correlations to new texts](#applying-correlations-to-new-texts)
 
+![0.4.1](https://img.shields.io/badge/v-0.4.1-blue.svg)
+
 ![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
 
 Learning correlations with genres
@@ -31,8 +33,7 @@ First, we'll count word frequencies.
 all.freq <- frequencytable(all.text, 
                            names=TRUE, 
                            # only use nouns, full verbs and adjectives
-                           accepted.pos=c(postags$de$n, postags$de$vv, postags$de$adj),
-                           column = "Token.lemma" # lemmas and not surface forms
+                           accepted.pos=c(postags$de$n, postags$de$vv, postags$de$adj)
                           )
 all.freq <- t(scale(t(all.freq)))
 
@@ -48,35 +49,38 @@ wf_comedy <- head(p, 50)$word
 wf_comedy
 ```
 
-    ##  [1] "frauenzimmer"  "einfall"       "ehemann"       "jungfer"      
-    ##  [5] "vernünftig"    "leichtsinnig"  "jährlich"      "komisch"      
-    ##  [9] "mannsperson"   "allerliebster" "absehen"       "poetisch"     
-    ## [13] "einbilden"     "gewiß"         "vers"          "bettel"       
-    ## [17] "vortrefflich"  "meinetwegen"   "lustspiel"     "mißgünstig"   
-    ## [21] "fuhrwerk"      "teller"        "gelehrte"      "prügel"       
-    ## [25] "ankommen"      "auszahlen"     "kaufmann"      "Monsieur"     
-    ## [29] "stelldichein"  "nachtwächter"  "machen"        "kritiker"     
-    ## [33] "stande"        "fix"           "besehen"       "bedient"      
-    ## [37] "kaffee"        "einsehen"      "umgehen"       "gehsamsen"    
-    ## [41] "getrauen"      "historisch"    "witzig"        "glückwunsch"  
-    ## [45] "dresdner"      "gemüthlich"    "verpönen"      "jambe"        
-    ## [49] "spitzbube"     "junggeselle"
+    ##  [1] "Frauenzimmer"    "Einfall"         "Jungfer"        
+    ##  [4] "vortrefflich"    "anfangen"        "gewissen"       
+    ##  [7] "machen"          "wirkliche"       "kriegen"        
+    ## [10] "deutsch"         "bekommen"        "Ehemann"        
+    ## [13] "Verse"           "umgehen"         "einbilden"      
+    ## [16] "hübsch"          "neugierig"       "vernünftiger"   
+    ## [19] "Heiraten"        "gewisses"        "liebenswürdiger"
+    ## [22] "einsehen"        "andere"          "nehme"          
+    ## [25] "jährlich"        "wahrhaftig"      "Bedienten"      
+    ## [28] "Teller"          "Pfeife"          "ärgerlich"      
+    ## [31] "sagen"           "Meinetwegen"     "eingenommen"    
+    ## [34] "Redensarten"     "lieber"          "vorgekommen"    
+    ## [37] "Ausdrücke"       "verlegen"        "Prügel"         
+    ## [40] "Mannspersonen"   "verwünschte"     "verspottet"     
+    ## [43] "Stande"          "gesagt"          "Amte"           
+    ## [46] "Kaffee"          "lächerlich"      "Woche"          
+    ## [49] "versichere"      "Umstände"
 
 ``` r
 wf_tragedy <- tail(p, 50)$word
 wf_tragedy
 ```
 
-    ##  [1] "traum"     "auge"      "mächtig"   "beugen"    "werden"   
-    ##  [6] "flamme"    "treiben"   "fern"      "erheben"   "letzter"  
-    ## [11] "haß"       "feind"     "blick"     "nacht"     "schwach"  
-    ## [16] "dringen"   "gott"      "fest"      "schatten"  "seele"    
-    ## [21] "fluch"     "weg"       "kalt"      "licht"     "heil"     
-    ## [26] "glied"     "dunkel"    "abgrund"   "opfer"     "kraft"    
-    ## [31] "aug"       "mord"      "dein"      "sturm"     "sonne"    
-    ## [36] "tief"      "retten"    "stürzen"   "macht"     "sterben"  
-    ## [41] "schrecken" "mörder"    "brechen"   "erde"      "grab"     
-    ## [46] "leben"     "haupt"     "blut"      "brust"     "tod"
+    ##  [1] "Land"     "Bild"     "Zeichen"  "letzte"   "Arm"      "mächtig" 
+    ##  [7] "Seele"    "Lippen"   "Ohr"      "nah"      "Fluch"    "Schmach" 
+    ## [13] "Feind"    "Schlaf"   "Auge"     "Blick"    "Nacht"    "tief"    
+    ## [19] "Schwert"  "deiner"   "führt"    "Meer"     "gab"      "Frieden" 
+    ## [25] "Leib"     "Schatten" "Abgrund"  "Heil"     "Licht"    "lebt"    
+    ## [31] "Opfer"    "Leben"    "Grab"     "sterben"  "bricht"   "Sturm"   
+    ## [37] "sah"      "Kraft"    "Erde"     "Aug"      "Sonne"    "Mord"    
+    ## [43] "Macht"    "ward"     "Weg"      "Mörder"   "Haupt"    "Blut"    
+    ## [49] "Brust"    "Tod"
 
 Applying correlations to new texts
 ----------------------------------
@@ -87,9 +91,9 @@ ids.kleist <- c("tg:r0n2.0", "tg:r0px.0", "tg:r0sb.0")
 kleist.text <- load.text(ids.kleist, tokens=TRUE)
 kleist.tendency <- cbind(
   dictionary.statistics.single(kleist.text, wf_comedy,
-    bylist=list(kleist.text$drama), normalize.by.field = FALSE, column = "Token.lemma"),
+    bylist=list(kleist.text$drama), normalize.by.field = FALSE),
   -dictionary.statistics.single(kleist.text, wf_tragedy,
-    bylist=list(kleist.text$drama), normalize.by.field = FALSE, column = "Token.lemma")[,2]
+    bylist=list(kleist.text$drama), normalize.by.field = FALSE)[,2]
 )
 
 colnames(kleist.tendency) <- c("drama", "Comedy", "Tragedy")
@@ -97,9 +101,9 @@ kleist.tendency
 ```
 
     ##    drama Comedy Tragedy
-    ## 1 r0n2.0     21    -612
-    ## 2 r0px.0     30    -628
-    ## 3 r0sb.0     46    -222
+    ## 1 r0n2.0     21     -59
+    ## 2 r0px.0     68     -66
+    ## 3 r0sb.0     41     -20
 
 Plotting this is straightforward
 
