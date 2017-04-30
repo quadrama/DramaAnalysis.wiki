@@ -11,16 +11,19 @@ output:
 knitr::opts_chunk$set(echo = TRUE)
 
 require(DramaAnalysis)
+```
 
+
+
+We're assuming here that we have loaded some texts using `load.text()`, and that this text is stored as a data.frame in the variable `text`. For this example, we have loaded Emilia Galotti and Romeo und Julia, both coming from the TextGrid repository. For demo purposes, one can use the data sets included in the package.
+
+```{r}
 data(rksp.0.text)
-data(rksp.0.mtext)
 data(vndf.0.text)
 
 text <- rbind(rksp.0.text, vndf.0.text)
 
 ```
-
-We're assuming here that we have loaded some texts using `load.text()`, and that this text is stored as a data.frame in the variable `text`. For this example, we have loaded Emilia Galotti and Romeo und Julia, both coming from the TextGrid repository.
 
 ## Who's talking how much? (Tokens)
 
@@ -104,6 +107,8 @@ Each dot in this plot represents one utterance, the x-axis is measured in charac
 Now it would be useful to include information on act/scene boundaries in this plot. This can be done by accessing the segmented text table. The first  commands work just as before, with the exception of being applied to the variable `rksp.0.mtext`.
 
 ```{r}
+data(rksp.0.mtext)
+
 ustat <- utterance_statistics(rksp.0.mtext, 
                               num.figures = 10, # include 10 figures per drama
                               normalize.by.drama.length = FALSE # use absolute values

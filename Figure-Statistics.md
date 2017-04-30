@@ -4,7 +4,14 @@
 
 ![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
 
-We're assuming here that we have loaded some texts using `load.text()`, and that this text is stored as a data.frame in the variable `text`. For this example, we have loaded Emilia Galotti and Romeo und Julia, both coming from the TextGrid repository.
+We're assuming here that we have loaded some texts using `load.text()`, and that this text is stored as a data.frame in the variable `text`. For this example, we have loaded Emilia Galotti and Romeo und Julia, both coming from the TextGrid repository. For demo purposes, one can use the data sets included in the package.
+
+``` r
+data(rksp.0.text)
+data(vndf.0.text)
+
+text <- rbind(rksp.0.text, vndf.0.text)
+```
 
 Who's talking how much? (Tokens)
 --------------------------------
@@ -76,7 +83,7 @@ text(x=b,y=t(mat$cs+(mat$values/2)),
      labels=t(substr(mat$labels,0,20)))
 ```
 
-![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-3-1.png)
+![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-4-1.png)
 
 Since many of these labels are barely readable, we can restrict the number of displayed labels to, say, the top 5 figures (i.e., the five figures that speak the most). We do this by selecting only the top 5 rows in the matrices, using the function `head()`.
 
@@ -91,7 +98,7 @@ text(x=b, y=t(head(mat$cs,top)+(head(mat$values,top)/2)),
      labels=t(substr(head(mat$labels,top),0,20)))
 ```
 
-![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-4-1.png)
+![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-5-1.png)
 
 Who's talking how often? (Utterances)
 -------------------------------------
@@ -121,7 +128,7 @@ boxplot(utterance_length ~ figure, # what do we want to correlate
       )
 ```
 
-![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-6-1.png)
+![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-7-1.png)
 
 When are figures talking?
 -------------------------
@@ -137,13 +144,15 @@ stripchart(begin ~ figure, data=ustat,
            )
 ```
 
-![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-7-1.png)
+![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-8-1.png)
 
 Each dot in this plot represents one utterance, the x-axis is measured in character positions. This is not really intuitive, but the flow from left to right represents the flow of the text.
 
 Now it would be useful to include information on act/scene boundaries in this plot. This can be done by accessing the segmented text table. The first commands work just as before, with the exception of being applied to the variable `rksp.0.mtext`.
 
 ``` r
+data(rksp.0.mtext)
+
 ustat <- utterance_statistics(rksp.0.mtext, 
                               num.figures = 10, # include 10 figures per drama
                               normalize.by.drama.length = FALSE # use absolute values
@@ -160,4 +169,4 @@ stripchart(begin ~ figure, data=ustat,
 abline(v=unique(rksp.0.mtext$begin.Act)[-1])
 ```
 
-![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-8-1.png) Please note that the information contained in this plot is very similar to the information in the [visual and relative configuration matrices](Configuration-Matrices).
+![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-9-1.png) Please note that the information contained in this plot is very similar to the information in the [visual and relative configuration matrices](Configuration-Matrices).
