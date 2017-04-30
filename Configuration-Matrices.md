@@ -21,8 +21,11 @@ library(DramaAnalysis)
 ``` r
 data(rksp.0.mtext)
 
+# this is needed in order to fix some preprocessing isssues and have nicer names in the resulting plots
 levels(rksp.0.mtext$Speaker.figure_surface)[13] <- levels(rksp.0.mtext$Speaker.figure_surface)[12]
+levels(rksp.0.mtext$Speaker.figure_surface)[11] <- "MARINELLI"
 levels(rksp.0.mtext$Speaker.figure_surface)[6] <- levels(rksp.0.mtext$Speaker.figure_surface)[5]
+levels(rksp.0.mtext$Speaker.figure_surface)[1] <- "ANGELO"
 
 
 colnames(rksp.0.mtext)
@@ -65,14 +68,11 @@ c$matrix
 c$figure
 ```
 
-    ##  [1] CAMILLO ROTA                       Conti, Maler.                     
-    ##  [3] DER KAMMERDIENER                   DER PRINZ                         
-    ##  [5] Marinelli, Kammerherr des Prinzen. Angelo, und einige Bediente.      
-    ##  [7] APPIANI                            CLAUDIA GALOTTI                   
-    ##  [9] Emilia Galotti.                    ODOARDO GALOTTI                   
-    ## [11] PIRRO                              BATTISTA                          
-    ## [13] ORSINA                            
-    ## 13 Levels: Angelo, und einige Bediente. APPIANI BATTISTA ... PIRRO
+    ##  [1] CAMILLO ROTA     Conti, Maler.    DER KAMMERDIENER DER PRINZ       
+    ##  [5] MARINELLI        ANGELO           APPIANI          CLAUDIA GALOTTI 
+    ##  [9] Emilia Galotti.  ODOARDO GALOTTI  PIRRO            BATTISTA        
+    ## [13] ORSINA          
+    ## 13 Levels: ANGELO APPIANI BATTISTA CAMILLO ROTA ... PIRRO
 
 This creates a basic configuration matrix, but instead of just containing the presence or absence of a figure, it contains the number of spoken tokens for each act for each figure.
 
@@ -144,8 +144,18 @@ colnames(rksp.0.co) <- c$figure
 This can be visualised in a simple heat map:
 
 ``` r
-image(rksp.0.co, col = rev(gray((0:15)/15)),xaxt= "n", yaxt= "n")
+rksp.0.co[lower.tri(rksp.0.co,diag=TRUE)] <- NA
+
+par(mar=c(10,10,1,1)) # plot margins
+image(rksp.0.co, 
+      col = rgb(64,111,184, alpha=(seq(0,255)),maxColorValue = 256),#rev(gray((0:15)/15)),
+      xaxt= "n", # no x axis
+      yaxt= "n",  # no y axis
+      frame=TRUE
+      )
+# add the x axis
 axis(1, at = seq(0,1,length.out = length(c$figure)), labels = c$figure, las=3)
+# add the y axis
 axis(2, at = seq(0,1,length.out = length(c$figure)), labels = c$figure, las=1)
 ```
 
