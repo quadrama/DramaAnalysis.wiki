@@ -242,4 +242,4 @@ References
 
 Arnold, Taylor, and Lauren Tilton. 2015. *Humanities Data in R*. Springer International Publishing. doi:[10.1007/978-3-319-20702-5](https://doi.org/10.1007/978-3-319-20702-5).
 
-Pfister, Manfred. 1988. *The Theory and Analysis of Drama*. Translated by John Halliday. European Studies in English Literature. Cambridge University Press.
+Pfister, Manfred. 1988. *The Theory and Analysis of Drama*. Translated by John Halliday. European Studies in English Literature. Cambridge University Press. doi:[10.1017/CBO9780511553998](https://doi.org/10.1017/CBO9780511553998).
