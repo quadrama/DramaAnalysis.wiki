@@ -110,7 +110,7 @@ par(mar=c(10,5,3,3))
 # plot the comedy direction
 barplot(kleist.tendency[,2],
   horiz=T, # make a horizontal plot
-  xlim=c(-100,100),  # leave room on the axis for the other direction
+  xlim=c(-600,600),  # leave room on the axis for the other direction
   names.arg=kleist.tendency$drama, # y axis names
   las=1,    # horizontal y axis
   col = qd.colors, # colors

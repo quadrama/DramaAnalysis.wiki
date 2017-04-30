@@ -100,13 +100,9 @@ g <- graph_from_adjacency_matrix(rksp.0.co,
                                  diag=FALSE # no looping edges
                                 )
 
-# We first calculate a "nice" layout
-#lay <- layout_nicely(g)
-lay <- layout_with_dh(g)
-
 # Now we plot
 plot.igraph(g, 
-            layout=lay, 
+            layout=layout_with_gem, # how to lay out the graph
             main="Co-Occurrence Network of Emilia Galotti",  # title
             vertex.label.cex=0.6, # label size
             vertex.label.color="black", # font color
