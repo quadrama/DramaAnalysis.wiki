@@ -1,8 +1,8 @@
+![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
+
 -   [Who's talking how much? (Tokens)](#whos-talking-how-much-tokens)
 -   [Who's talking how often? (Utterances)](#whos-talking-how-often-utterances)
 -   [When are figures talking?](#when-are-figures-talking)
-
-![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
 
 We're assuming here that we have loaded some texts using `load.text()`, and that this text is stored as a data.frame in the variable `text`. For this example, we have loaded Emilia Galotti and Romeo und Julia, both coming from the TextGrid repository. For demo purposes, one can use the data sets included in the package.
 

@@ -1,12 +1,10 @@
+![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
+
 -   [Word Field Definition](#word-field-definition)
 -   [Single word field](#single-word-field)
 -   [Multiple Word Fields](#multiple-word-fields)
     -   [Bar plot by figure](#bar-plot-by-figure)
     -   [Bar plot by field](#bar-plot-by-field)
-
-![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
-
-*This page describes how to do a word field analysis by figure or text. It assumes that the text has been loaded somehow and that the package `DramaAnalysis` has been loaded.*
 
 A word field is basically of a list of words that belong to a common theme / topic / semantic group.
 
@@ -31,11 +29,13 @@ Single word field
 The core of the word field analysis collecting statistics about a dictionary. Therefore, we use the function called `dictionary.statistics.single()` (single, because we only want to analyse a single word field):
 
 ``` r
-dstat <- dictionary.statistics.single(vndf.0.text,  # the text we want to process
-                                      wordfield=wf_love, # the word field
-                                      names=TRUE, # we want figure names instead of ids
-                                      column="Token.lemma" # we count lemmas instead of surface forms
-                                      )
+dstat <- dictionary.statistics.single(
+  vndf.0.text,         # the text we want to process
+  wordfield=wf_love,   # the word field
+  names=TRUE,          # we want figure names instead of ids
+  column="Token.lemma" # we count lemmas instead of surface forms
+)
+
 summary(dstat)
 ```
 
@@ -51,38 +51,44 @@ summary(dstat)
 We can visualise these counts in a simple bar chart:
 
 ``` r
-dstat <- dstat[dstat$x>0,] # remove figures not using these words at all
-barplot(dstat$x, 
-        names.arg = dstat$figure,
-        las=3, # turn axis labels
-        cex.names=0.8, # smaller font on x axis
-        col=qd.colors
+# remove figures not using these words at all
+dstat <- dstat[dstat$x>0,] 
+
+barplot(dstat$x,                   # what to plot
+        names.arg = dstat$figure,  # x axis labels
+        las=3,                     # turn axis labels
+        cex.names=0.6,             # smaller font on x axis
+        col=qd.colors              # colors
       )
 ```
 
-![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-5-1.png)
+![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-6-1.png)
 
 Apparently, Romeo and Juliet are mentioning these words a lot.
 
 Obviously we would want to **normalize** according to the total number of spoken words by a figure:
 
 ``` r
-dstat <- dictionary.statistics.single(vndf.0.text,  # the text we want to process
-                                      wordfield=wf_love, # the word field
-                                      names=TRUE, # we want figure names instead of ids
-                                      normalize.by.figure = TRUE,
-                                      column = "Token.lemma"
-                                      )
-dstat <- dstat[dstat$x>0,] # remove figures not using these words at all
+dstat <- dictionary.statistics.single(
+  vndf.0.text,       # the text we want to process
+  wordfield=wf_love, # the word field
+  names=TRUE,        # we want figure names instead of ids
+  normalize.by.figure = TRUE,   # apply normalization
+  column = "Token.lemma"
+)
+
+# remove figures not using these words at all
+dstat <- dstat[dstat$x>0,]
+
 barplot(dstat$x, 
-        names.arg = dstat$figure,
-        las=3, # turn axis labels
-        cex.names=0.8, # smaller font on x axis
+        names.arg = dstat$figure,  # x axis labels
+        las=3,             # turn axis labels
+        cex.names=0.8,     # smaller font on x axis
         col=qd.colors
       )
 ```
 
-![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-6-1.png)
+![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-7-1.png)
 
 Multiple Word Fields
 --------------------
@@ -92,15 +98,20 @@ The function `dictionary.statistics()` can be used to analyse multiple dictionar
 The following examples use the baseurl `https://raw.githubusercontent.com/quadrama/metadata/ec8ae3ddd32fa71be4ea0e7f6c634002a002823d/fields/`, i.e., a specific version of the fields we have been using in QuaDramA.
 
 ``` r
+# code is more readable if we define this variable 
 baseUrl <- "https://raw.githubusercontent.com/quadrama/metadata/ec8ae3ddd32fa71be4ea0e7f6c634002a002823d/fields/"
-dstat <- dictionary.statistics(vndf.0.text, 
-                               fieldnames=c("Liebe", "Krieg", "Familie", "Ratio", "Religion"),
-                               baseurl = baseUrl, 
-                               names = TRUE,
-                               normalize.by.figure = TRUE,
-                               normalize.by.field = TRUE,
-                               column = "Token.lemma"
-                            )
+
+
+dstat <- dictionary.statistics(
+  vndf.0.text,  # the text
+  fieldnames=  # fields we want to measure
+    c("Liebe", "Krieg", "Familie", "Ratio", "Religion"),
+  baseurl = baseUrl,            # specify url
+  names = TRUE,                 # use figure names (instead of ids)
+  normalize.by.figure = TRUE,   # normalization by figure
+  normalize.by.field = TRUE,    # normalization by field
+  column = "Token.lemma"        # lemma-based stats
+)
 colnames(dstat)       
 ```
 
@@ -115,12 +126,12 @@ We can now display the distribution of the words of a single figure over these w
 
 ``` r
 barplot(as.matrix(dstat[28,3:7]), # we select Romeo's line
-        main="Romeo's speech", # plot title
-        col=qd.colors # more colors
+        main="Romeo's speech",    # plot title
+        col=qd.colors             # more colors
         )
 ```
 
-![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-8-1.png)
+![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-9-1.png)
 
 ### Bar plot by field
 
@@ -129,12 +140,12 @@ barplot(as.matrix(dstat[28,3:7]), # we select Romeo's line
 ``` r
 barplot(as.matrix(dstat$Liebe),
         main="Use of love words", # title for plot
-        beside = TRUE, # not stacked
+        beside = TRUE,            # not stacked
         names.arg = dstat$figure, # x axis labels
-        las=3, # rotation for labels
-        col=qd.colors, # more colors
-        cex.names = 0.7 # font size
+        las=3,                    # rotation for labels
+        col=qd.colors,            # more colors
+        cex.names = 0.7           # font size
         )
 ```
 
-![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-9-1.png)
+![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-10-1.png)

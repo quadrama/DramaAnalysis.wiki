@@ -1,11 +1,11 @@
+![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
+
 -   [Matrices](#matrices)
 -   [Copresence](#copresence)
     -   [As Heatmap](#as-heatmap)
     -   [As Network](#as-network)
     -   [Graph Export](#graph-export)
 -   [References](#references)
-
-![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
 
 Matrices
 --------
