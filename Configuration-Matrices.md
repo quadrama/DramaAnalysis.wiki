@@ -14,15 +14,6 @@ As configuration matrices (Pfister 1988) are dependent on information about acts
 
 ``` r
 require(DramaAnalysis)
-```
-
-    ## Loading required package: DramaAnalysis
-
-    ## Loading required package: rJava
-
-    ## Loading required package: methods
-
-``` r
 data(rksp.0.mtext)
 
 colnames(rksp.0.mtext)
@@ -86,7 +77,7 @@ barplot(c$matrix,
         col=qd.colors)
 ```
 
-![](Configuration-Matrices_files/figure-markdown_github/unnamed-chunk-2-1.png)
+![](Configuration-Matrices_files/figure-markdown_github/unnamed-chunk-3-1.png)
 
 Since each act has a different length, it would be useful to normalize each block, according to the total number of spoken tokens. This way, we can display the relative active presence of each figure in each act. We normalize by dividing by the sum of each column.
 
@@ -124,7 +115,7 @@ barplot(c$matrix,
         col=qd.colors)
 ```
 
-![](Configuration-Matrices_files/figure-markdown_github/unnamed-chunk-3-1.png)
+![](Configuration-Matrices_files/figure-markdown_github/unnamed-chunk-4-1.png)
 
 Copresence
 ----------
@@ -171,14 +162,17 @@ colnames(rksp.0.co) <- c$figure
 This can be visualised in a simple heat map:
 
 ``` r
+# since it's a square matrix, we don't need the bottom right triangle
+# and diagonales.
 rksp.0.co[lower.tri(rksp.0.co,diag=TRUE)] <- NA
 
 par(mar=c(10,10,1,1)) # plot margins
 image(rksp.0.co, 
-      col = rgb(64,111,184, alpha=(seq(0,255)),maxColorValue = 256),#rev(gray((0:15)/15)),
-      xaxt= "n", # no x axis
+      col = rgb(64,111,184, alpha=(seq(0,255)),
+                maxColorValue = 256),
+      xaxt= "n",  # no x axis
       yaxt= "n",  # no y axis
-      frame=TRUE
+      frame=TRUE  # print a frame around the heatmap
       )
 # add the x axis
 axis(1, at = seq(0,1,length.out = length(c$figure)), labels = c$figure, las=3)
@@ -186,7 +180,7 @@ axis(1, at = seq(0,1,length.out = length(c$figure)), labels = c$figure, las=3)
 axis(2, at = seq(0,1,length.out = length(c$figure)), labels = c$figure, las=1)
 ```
 
-![](Configuration-Matrices_files/figure-markdown_github/unnamed-chunk-6-1.png)
+![](Configuration-Matrices_files/figure-markdown_github/unnamed-chunk-7-1.png)
 
 Apparently, Marinelli and Der Prinz have the most shared scenes. Marinelli also shares a scene with most other figures (vertical bar).
 
@@ -198,39 +192,28 @@ Apparently, Marinelli and Der Prinz have the most shared scenes. Marinelli also 
 require(igraph)
 ```
 
-    ## Loading required package: igraph
-
-    ## 
-    ## Attaching package: 'igraph'
-
-    ## The following objects are masked from 'package:stats':
-    ## 
-    ##     decompose, spectrum
-
-    ## The following object is masked from 'package:base':
-    ## 
-    ##     union
+Technically, the matrix we created before is an [adjacency matrix](https://en.wikipedia.org/wiki/Adjacency_matrix). It is therefore simple to convert it to a graph, and igraph offers the function `graph_from_adjacency_matrix()` for this.
 
 ``` r
 g <- graph_from_adjacency_matrix(rksp.0.co, 
-                                 weighted=TRUE, # weighted graph
+                                 weighted=TRUE,     # weighted graph
                                  mode="undirected", # no direction
-                                 diag=FALSE # no looping edges
+                                 diag=FALSE         # no looping edges
                                 )
 
 # Now we plot
 plot.igraph(g, 
-            layout=layout_with_gem, # how to lay out the graph
-            main="Co-Occurrence Network of Emilia Galotti",  # title
-            vertex.label.cex=0.6, # label size
-            vertex.label.color="black", # font color
-            vertex.color=qd.colors[4], # vertex color
-            vertex.frame.color=NA, # no vertex border
-            edge.width=E(g)$weight # edges are scaled according to their weight
+            layout=layout_with_gem,       # how to lay out the graph
+            main="Co-Occurrence Network: Emilia Galotti",  # title
+            vertex.label.cex=0.6,         # label size
+            vertex.label.color="black",   # font color
+            vertex.color=qd.colors[4],    # vertex color
+            vertex.frame.color=NA,        # no vertex border
+            edge.width=E(g)$weight        # scale edges according to their weight
             )  
 ```
 
-![](Configuration-Matrices_files/figure-markdown_github/unnamed-chunk-7-1.png)
+![](Configuration-Matrices_files/figure-markdown_github/unnamed-chunk-9-1.png)
 
 ### Graph Export
 

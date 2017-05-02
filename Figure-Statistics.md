@@ -88,7 +88,7 @@ text(x=b,y=t(mat$cs+(mat$values/2)),
 
 ![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-4-1.png)
 
-Since many of these labels are barely readable, we can restrict the number of displayed labels to, say, the top 5 figures (i.e., the five figures that speak the most). We do this by selecting only the top 5 rows in the matrices, using the function `head()`.
+Since many of these labels are barely readable, we can restrict the number of displayed labels to, say, the top 5 figures (i.e., the five figures that speak the most). We do this by selecting only the top 5 rows in the matrices, using the function `head()`. For the sake of brevity, we do not include the plot here.
 
 ``` r
 # Plot a stacked bar plot
@@ -100,8 +100,6 @@ top <- 5
 text(x=b, y=t(head(mat$cs,top)+(head(mat$values,top)/2)),
      labels=t(substr(head(mat$labels,top),0,20)))
 ```
-
-![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-5-1.png)
 
 Who's talking how often? (Utterances)
 -------------------------------------
@@ -172,4 +170,6 @@ stripchart(begin ~ figure, data=ustat,
 abline(v=unique(rksp.0.mtext$begin.Act)[-1])
 ```
 
-![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-9-1.png) Please note that the information contained in this plot is very similar to the information in the [visual and relative configuration matrices](Configuration-Matrices).
+![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-9-1.png)
+
+Please note that the information contained in this plot is very similar to the information in the [visual and relative configuration matrices](Configuration-Matrices).
