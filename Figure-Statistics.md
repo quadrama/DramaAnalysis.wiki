@@ -1,5 +1,9 @@
 ![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
 
+This guide is also available as a vignette in the R console: `vignette(Figure-Statistics)`.
+
+---
+
 -   [Who's talking how much? (Tokens)](#whos-talking-how-much-tokens)
 -   [Who's talking how often? (Utterances)](#whos-talking-how-often-utterances)
 -   [When are figures talking?](#when-are-figures-talking)

@@ -1,5 +1,9 @@
 ![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
 
+This guide is also available as a vignette in the R console: `vignette(Configuration-Matrices)`.
+
+---
+
 -   [Matrices](#matrices)
 -   [Copresence](#copresence)
     -   [As Heatmap](#as-heatmap)
