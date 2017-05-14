@@ -1,4 +1,4 @@
-![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
+![0.5.0](https://img.shields.io/badge/v-0.5.0-blue.svg)
 
 This guide is also available as a vignette in the R console: `vignette(Figure-Statistics)`.
 
@@ -26,7 +26,7 @@ Who's talking how much? (Tokens)
 First, we calculate figure statistics.
 
 ``` r
-fstat <- figure.statistics(text, names=TRUE, normalize=FALSE)
+fstat <- figureStatistics(text, names=TRUE, normalize=FALSE)
 summary(fstat)
 ```
 
@@ -38,21 +38,21 @@ summary(fstat)
     ##              CLAUDIA GALOTTI: 1   3rd Qu.:1579.00   3rd Qu.: 649.00  
     ##              Conti          : 1   Max.   :5660.00   Max.   :1767.00  
     ##              (Other)        :42                                      
-    ##    utterances     utterance_length_mean utterance_length_sd
-    ##  Min.   :  1.00   Min.   : 2.00         Min.   : 1.528     
-    ##  1st Qu.:  3.75   1st Qu.:15.94         1st Qu.:10.719     
-    ##  Median : 12.00   Median :23.91         Median :28.367     
-    ##  Mean   : 34.12   Mean   :25.46         Mean   :29.014     
-    ##  3rd Qu.: 50.25   3rd Qu.:32.07         3rd Qu.:41.900     
-    ##  Max.   :221.00   Max.   :59.32         Max.   :94.678     
-    ##                                         NA's   :7          
-    ##   first_begin        last_end          length     
-    ##  Min.   :   437   Min.   :  3768   Min.   :25365  
-    ##  1st Qu.:  4830   1st Qu.: 76521   1st Qu.:25365  
-    ##  Median : 27273   Median :129572   Median :28542  
-    ##  Mean   : 52028   Mean   :106552   Mean   :27682  
-    ##  3rd Qu.:123901   3rd Qu.:145428   3rd Qu.:28542  
-    ##  Max.   :147300   Max.   :152542   Max.   :28542  
+    ##    utterances     utteranceLengthMean utteranceLengthSd   firstBegin    
+    ##  Min.   :  1.00   Min.   : 2.00       Min.   : 1.528    Min.   :   437  
+    ##  1st Qu.:  3.75   1st Qu.:15.94       1st Qu.:10.719    1st Qu.:  4830  
+    ##  Median : 12.00   Median :23.91       Median :28.367    Median : 27273  
+    ##  Mean   : 34.12   Mean   :25.46       Mean   :29.014    Mean   : 52028  
+    ##  3rd Qu.: 50.25   3rd Qu.:32.07       3rd Qu.:41.900    3rd Qu.:123901  
+    ##  Max.   :221.00   Max.   :59.32       Max.   :94.678    Max.   :147300  
+    ##                                       NA's   :7                         
+    ##     lastEnd           length     
+    ##  Min.   :  3768   Min.   :25365  
+    ##  1st Qu.: 76521   1st Qu.:25365  
+    ##  Median :129572   Median :28542  
+    ##  Mean   :106552   Mean   :27682  
+    ##  3rd Qu.:145428   3rd Qu.:28542  
+    ##  Max.   :152542   Max.   :28542  
     ## 
 
 This figure statistics table already contains all the information we need and can be inspected and analysed directly. The remaining steps are only needed if you want to plot this information as a stacked bar chart.
@@ -112,24 +112,24 @@ Who's talking how often? (Utterances)
 
 So far, we have counted words. Now we will turn to utterances, and their properties.
 
-First, we will use the function `utterance_statistics()` to extract numbers about utterances
+First, we will use the function `utteranceStatistics()` to extract numbers about utterances
 
 ``` r
-ustat <- utterance_statistics(rksp.0.text, 
-                              num.figures = 10, # include 10 figures per drama
-                              normalize.by.drama.length = FALSE # use absolute values
+ustat <- utteranceStatistics(rksp.0.text, 
+                              numberOfFigures = 10, # include 10 figures per drama
+                              normalizeByDramaLength = FALSE # use absolute values
                             )
 colnames(ustat)
 ```
 
-    ## [1] "drama"            "figure"           "begin"           
-    ## [4] "drama_length"     "utterance_length"
+    ## [1] "drama"           "figure"          "begin"           "dramaLength"    
+    ## [5] "utteranceLength"
 
 This creates a table with a single row for each utterance. We can now inspect the variance in utterance length
 
 ``` r
 par(mar=c(10,2,2,2))
-boxplot(utterance_length ~ figure, # what do we want to correlate 
+boxplot(utteranceLength ~ figure, # what do we want to correlate 
         data=ustat, 
         las = 3 # rotate axis labels
       )
@@ -160,9 +160,9 @@ Now it would be useful to include information on act/scene boundaries in this pl
 ``` r
 data(rksp.0.mtext)
 
-ustat <- utterance_statistics(rksp.0.mtext, 
-                              num.figures = 10, # include 10 figures per drama
-                              normalize.by.drama.length = FALSE # use absolute values
+ustat <- utteranceStatistics(rksp.0.mtext, 
+                              numberOfFigures = 10, # include 10 figures per drama
+                              normalizeByDramaLength = FALSE # use absolute values
                             )
 par(mar=c(2,10,2,2))
 stripchart(begin ~ figure, data=ustat, 

@@ -1,4 +1,4 @@
-![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
+![0.5.0](https://img.shields.io/badge/v-0.5.0-blue.svg)
 
 This guide is also available as a vignette in the R console: `vignette(Word-Field-Analysis)`.
 
@@ -30,10 +30,10 @@ data(vndf.0.text)
 Single word field
 -----------------
 
-The core of the word field analysis collecting statistics about a dictionary. Therefore, we use the function called `dictionary.statistics.single()` (single, because we only want to analyse a single word field):
+The core of the word field analysis collecting statistics about a dictionary. Therefore, we use the function called `dictionaryStatisticsSingle()` (single, because we only want to analyse a single word field):
 
 ``` r
-dstat <- dictionary.statistics.single(
+dstat <- dictionaryStatisticsSingle(
   vndf.0.text,         # the text we want to process
   wordfield=wf_love,   # the word field
   names=TRUE,          # we want figure names instead of ids
@@ -73,11 +73,11 @@ Apparently, Romeo and Juliet are mentioning these words a lot.
 Obviously we would want to **normalize** according to the total number of spoken words by a figure:
 
 ``` r
-dstat <- dictionary.statistics.single(
+dstat <- dictionaryStatisticsSingle(
   vndf.0.text,       # the text we want to process
   wordfield=wf_love, # the word field
   names=TRUE,        # we want figure names instead of ids
-  normalize.by.figure = TRUE,   # apply normalization
+  normalizeByFigure = TRUE,   # apply normalization
   column = "Token.lemma"
 )
 
@@ -106,14 +106,14 @@ The following examples use the baseurl `https://raw.githubusercontent.com/quadra
 baseUrl <- "https://raw.githubusercontent.com/quadrama/metadata/ec8ae3ddd32fa71be4ea0e7f6c634002a002823d/fields/"
 
 
-dstat <- dictionary.statistics(
+dstat <- dictionaryStatistics(
   vndf.0.text,  # the text
   fieldnames=  # fields we want to measure
     c("Liebe", "Krieg", "Familie", "Ratio", "Religion"),
   baseurl = baseUrl,            # specify url
   names = TRUE,                 # use figure names (instead of ids)
-  normalize.by.figure = TRUE,   # normalization by figure
-  normalize.by.field = TRUE,    # normalization by field
+  normalizeByFigure = TRUE,   # normalization by figure
+  normalizeByField = TRUE,    # normalization by field
   column = "Token.lemma"        # lemma-based stats
 )
 colnames(dstat)       

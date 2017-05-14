@@ -1,4 +1,4 @@
-![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
+![0.5.0](https://img.shields.io/badge/v-0.5.0-blue.svg)
 
 This guide is also available as a vignette in the R console: `vignette(Configuration-Matrices)`.
 
@@ -127,7 +127,7 @@ Copresence
 Configuration matrices are also often used to get an overview of who is copresent on stage. First, we create a configuration matrix that only represents presence or absence of a figure (and we switch to scenes). Obviously, the resulting matrix has many more columns.
 
 ``` r
-c <- configuration(rksp.0.mtext, only.presence = TRUE, by="Scene")
+c <- configuration(rksp.0.mtext, onlyPresence = TRUE, by="Scene")
 
 # to see the matrix (not shown here):
 # c$matrix 
