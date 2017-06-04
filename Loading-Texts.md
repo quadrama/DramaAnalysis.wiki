@@ -1,4 +1,4 @@
-![0.4.0](https://img.shields.io/badge/v-0.4.0-blue.svg) ![0.4.1](https://img.shields.io/badge/v-0.4.1-blue.svg) ![0.4.2](https://img.shields.io/badge/v-0.4.2-blue.svg)
+![0.5.0](https://img.shields.io/badge/v-0.5.0-blue.svg)
 
 Default Loading
 ---------------
@@ -8,7 +8,7 @@ The package offers multiple ways of loading parts of an annotated text into R. M
 ``` r
 library(DramaAnalysis)
 setup(datadir=DATADIR)
-rksp.0.text <- load.text("tg:rksp.0", tokens=TRUE)
+rksp.0.text <- loadText("tg:rksp.0", includeTokens=TRUE)
 colnames(rksp.0.text)
 ```
 
