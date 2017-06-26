@@ -1,4 +1,4 @@
-![0.5.1](https://img.shields.io/badge/v-0.5.1-blue.svg)
+![1.0.0](https://img.shields.io/badge/v-1.0.0-blue.svg)
 
 This guide is also available as a vignette in the R console: `vignette(Configuration-Matrices)`.
 
@@ -18,26 +18,24 @@ As configuration matrices (Pfister 1988) are dependent on information about acts
 
 ``` r
 require(DramaAnalysis)
-data(rksp.0.mtext)
+data(rksp.0)
 
-colnames(rksp.0.mtext)
+colnames(rksp.0$mtext)
 ```
 
-    ##  [1] "drama"                  "length.Act"            
+    ##  [1] "corpus"                 "drama"                 
     ##  [3] "begin.Act"              "end.Act"               
-    ##  [5] "Number.Act"             "Regular.Act"           
-    ##  [7] "length.Scene"           "begin.Scene"           
-    ##  [9] "end.Scene"              "Number.Scene"          
-    ## [11] "Regular.Scene"          "length"                
-    ## [13] "begin"                  "end"                   
-    ## [15] "Speaker.figure_surface" "Speaker.figure_id"     
-    ## [17] "Token.surface"          "Token.pos"             
-    ## [19] "Token.lemma"
+    ##  [5] "Number.Act"             "begin.Scene"           
+    ##  [7] "end.Scene"              "Number.Scene"          
+    ##  [9] "begin"                  "end"                   
+    ## [11] "Speaker.figure_surface" "Speaker.figure_id"     
+    ## [13] "Token.surface"          "Token.pos"             
+    ## [15] "Token.lemma"            "length"
 
 In addition to the regular text and speakers, this table also contains informatio about the scenes and acts in which each token is spoken.
 
 ``` r
-c <- configuration(rksp.0.mtext)
+c <- configuration(rksp.0$mtext)
 c$matrix
 ```
 
@@ -60,11 +58,10 @@ c$matrix
 c$figure
 ```
 
-    ##  [1] CAMILLO ROTA     Conti            DER KAMMERDIENER DER PRINZ       
-    ##  [5] Marinelli        Angelo           APPIANI          CLAUDIA GALOTTI 
-    ##  [9] EMILIA GALOTTI   ODOARDO GALOTTI  PIRRO            BATTISTA        
-    ## [13] ORSINA          
-    ## 13 Levels: Angelo APPIANI BATTISTA CAMILLO ROTA CLAUDIA GALOTTI ... PIRRO
+    ##  [1] Camillo      Conti        Kammerdiener Prinz        Marinelli   
+    ##  [6] Angelo       Appiani      Claudia G.   Emilia G.    Odoardo G.  
+    ## [11] Pirro        Battista     Orsina      
+    ## 13 Levels: Angelo Appiani Battista Camillo Claudia G. ... Pirro
 
 This creates a basic configuration matrix, but instead of just containing the presence or absence of a figure, it contains the number of spoken tokens for each act for each figure.
 
@@ -127,7 +124,7 @@ Copresence
 Configuration matrices are also often used to get an overview of who is copresent on stage. First, we create a configuration matrix that only represents presence or absence of a figure (and we switch to scenes). Obviously, the resulting matrix has many more columns.
 
 ``` r
-c <- configuration(rksp.0.mtext, onlyPresence = TRUE, by="Scene")
+c <- configuration(rksp.0$mtext, onlyPresence = TRUE, by="Scene")
 
 # to see the matrix (not shown here):
 # c$matrix 
