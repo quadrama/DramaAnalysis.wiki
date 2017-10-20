@@ -1,4 +1,4 @@
-![1.0.0](https://img.shields.io/badge/v-1.0.0-blue.svg)
+![1.0.3](https://img.shields.io/badge/v-1.0.3-blue.svg)
 
 This guide is also available as a vignette in the R console: `vignette(Figure-Statistics)`.
 
@@ -30,62 +30,30 @@ fstat <- figureStatistics(text, names=TRUE, normalize=FALSE)
 summary(fstat)
 ```
 
-    ##     corpus             figure            begin.Act         end.Act      
-    ##  Length:53907       Length:53907       Min.   :   387   Min.   : 26936  
-    ##  Class :character   Class :character   1st Qu.: 26952   1st Qu.: 56777  
-    ##  Mode  :character   Mode  :character   Median : 56794   Median : 79804  
-    ##                                        Mean   : 57909   Mean   : 88047  
-    ##                                        3rd Qu.: 79821   3rd Qu.:112805  
-    ##                                        Max.   :130591   Max.   :152542  
-    ##                                                                         
-    ##    Number.Act     begin.Scene       end.Scene       Number.Scene   
-    ##  Min.   :1.000   Min.   :   401   Min.   :  2521   Min.   : 1.000  
-    ##  1st Qu.:2.000   1st Qu.: 36732   1st Qu.: 39838   1st Qu.: 2.000  
-    ##  Median :3.000   Median : 69409   Median : 79677   Median : 4.000  
-    ##  Mean   :2.855   Mean   : 69530   Mean   : 76537   Mean   : 3.879  
-    ##  3rd Qu.:4.000   3rd Qu.:104134   3rd Qu.:110026   3rd Qu.: 5.000  
-    ##  Max.   :5.000   Max.   :136438   Max.   :152542   Max.   :11.000  
-    ##                                                                    
-    ##      begin             end         Speaker.figure_surface
-    ##  Min.   :   437   Min.   :  1155   Marinelli : 5660      
-    ##  1st Qu.: 37171   1st Qu.: 37345   Romeo     : 5585      
-    ##  Median : 72974   Median : 73212   Prinz     : 5553      
-    ##  Mean   : 72860   Mean   : 73334   Julia     : 5112      
-    ##  3rd Qu.:108197   3rd Qu.:108889   Odoardo G.: 3398      
-    ##  Max.   :152267   Max.   :152542   (Other)   :28581      
-    ##                                    NA's      :   18      
-    ##  Speaker.figure_id Token.surface       Token.pos        
-    ##  Min.   : 0.00     Length:53907       Length:53907      
-    ##  1st Qu.: 4.00     Class :character   Class :character  
-    ##  Median : 9.00     Mode  :character   Mode  :character  
-    ##  Mean   :11.62                                          
-    ##  3rd Qu.:18.00                                          
-    ##  Max.   :43.00                                          
-    ##  NA's   :18                                             
-    ##  Token.lemma            length          tokens         types     
-    ##  Length:53907       Min.   :25365   Min.   :   2   Min.   :   2  
-    ##  Class :character   1st Qu.:25365   1st Qu.:2171   1st Qu.: 671  
-    ##  Mode  :character   Median :28542   Median :3322   Median : 964  
-    ##                     Mean   :27047   Mean   :3514   Mean   :1035  
-    ##                     3rd Qu.:28542   3rd Qu.:5553   3rd Qu.:1350  
-    ##                     Max.   :28542   Max.   :5660   Max.   :1767  
-    ##                                                                  
-    ##    utterances    utteranceLengthMean utteranceLengthSd   firstBegin    
-    ##  Min.   :  1.0   Min.   : 2.00       Min.   : 1.528    Min.   :   437  
-    ##  1st Qu.: 51.0   1st Qu.:27.30       1st Qu.:30.385    1st Qu.:  4943  
-    ##  Median : 88.0   Median :35.37       Median :48.167    Median : 18411  
-    ##  Mean   :100.5   Mean   :36.14       Mean   :46.588    Mean   : 23527  
-    ##  3rd Qu.:153.0   3rd Qu.:44.07       3rd Qu.:53.486    3rd Qu.: 27410  
-    ##  Max.   :221.0   Max.   :59.32       Max.   :94.678    Max.   :147300  
-    ##                                      NA's   :126                       
-    ##     lastEnd      
-    ##  Min.   :  3768  
-    ##  1st Qu.:128429  
-    ##  Median :135639  
-    ##  Mean   :125754  
-    ##  3rd Qu.:145622  
-    ##  Max.   :152542  
-    ## 
+    ##     corpus             drama               length             figure  
+    ##  Length:48          Length:48          Min.   :25365   Angelo    : 1  
+    ##  Class :character   Class :character   1st Qu.:25365   Appiani   : 1  
+    ##  Mode  :character   Mode  :character   Median :28542   Battista  : 1  
+    ##                                        Mean   :27682   Camillo   : 1  
+    ##                                        3rd Qu.:28542   Claudia G.: 1  
+    ##                                        Max.   :28542   (Other)   :42  
+    ##                                                        NA's      : 1  
+    ##      tokens           types          utterances     utteranceLengthMean
+    ##  Min.   :   2.0   Min.   :   2.0   Min.   :  1.00   Min.   : 2.00      
+    ##  1st Qu.:  60.5   1st Qu.:  47.5   1st Qu.:  3.75   1st Qu.:15.94      
+    ##  Median : 291.5   Median : 151.0   Median : 12.50   Median :23.39      
+    ##  Mean   :1123.1   Mean   : 379.8   Mean   : 34.12   Mean   :25.29      
+    ##  3rd Qu.:1579.0   3rd Qu.: 649.0   3rd Qu.: 50.25   3rd Qu.:32.11      
+    ##  Max.   :5660.0   Max.   :1767.0   Max.   :221.00   Max.   :59.32      
+    ##                                                                        
+    ##  utteranceLengthSd   firstBegin        lastEnd      
+    ##  Min.   : 1.528    Min.   :   437   Min.   :  3768  
+    ##  1st Qu.:10.696    1st Qu.:  4830   1st Qu.: 78205  
+    ##  Median :27.360    Median : 27273   Median :129572  
+    ##  Mean   :29.254    Mean   : 53294   Mean   :107806  
+    ##  3rd Qu.:42.218    3rd Qu.:123901   3rd Qu.:145428  
+    ##  Max.   :94.678    Max.   :147300   Max.   :152542  
+    ##  NA's   :8
 
 This figure statistics table already contains all the information we need and can be inspected and analysed directly. The remaining steps are only needed if you want to plot this information as a stacked bar chart.
 
@@ -96,20 +64,20 @@ summary(mat)
 ```
 
     ##        Length Class  Mode     
-    ## values 53908  -none- numeric  
-    ## labels 53907  -none- character
-    ## cs     53908  -none- numeric
+    ## values 72     -none- numeric  
+    ## labels 70     -none- character
+    ## cs     72     -none- numeric
 
 ``` r
 head(mat$values,5)
 ```
 
-    ##      [,1]
-    ## [1,] 5660
-    ## [2,] 5660
-    ## [3,] 5660
-    ## [4,] 5660
-    ## [5,] 5660
+    ##      rksp.0 vndf.0
+    ## [1,]   5660   5585
+    ## [2,]   5553   5112
+    ## [3,]   3398   3322
+    ## [4,]   2962   2899
+    ## [5,]   2363   2749
 
 `mat` is a list containing three things: `values` is a matrix storing the number of tokens a figure speaks, `labels` contains the names of figures corresponding to the respective cell in `values` and `cs` contains summed token numbers, such that the entries can be stacked.
 

@@ -1,4 +1,4 @@
-![1.0.0](https://img.shields.io/badge/v-1.0.0-blue.svg)
+![1.0.3](https://img.shields.io/badge/v-1.0.3-blue.svg)
 
 This guide is also available as a vignette in the R console: `vignette(Word-Field-Analysis)`.
 
@@ -137,13 +137,11 @@ The variable `dstat` now contains multiple columns, one for each word field.
 We can now display the distribution of the words of a single figure over these word fields:
 
 ``` r
-barplot(as.matrix(dstat[28,3:7]), # we select Romeo's line
+barplot(as.matrix(dstat[28,4:8]), # we select Romeo's line
         main="Romeo's speech",    # plot title
         col=qd.colors             # more colors
         )
 ```
-
-    ## Warning in apply(height, 2L, cumsum): NAs durch Umwandlung erzeugt
 
 ![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-9-1.png)
 
