@@ -1,4 +1,4 @@
-![1.0.3](https://img.shields.io/badge/v-1.0.3-blue.svg)
+![1.1.0](https://img.shields.io/badge/v-1.1.0-blue.svg)
 
 This guide is also available as a vignette in the R console: `vignette(Word-Field-Analysis)`.
 
