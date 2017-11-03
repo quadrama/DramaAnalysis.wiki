@@ -3,7 +3,7 @@
 Default Loading
 ---------------
 
-The package offers multiple ways of loading parts of an annotated text into R. Most functions, however, expect text that has been loaded using the function `load.text()`. Texts can be loaded directly from XMI files, if the directory in which the files are stored is known. This has to be configured. In this guide, we assume the texts to be in a directory called `DATADIR`. The directory is expected to have a sub directory called `xmi`, with further sub directories for different data sources (e.g., `tg` for files coming from the TextGrid repository).
+The package offers multiple ways of loading parts of an annotated text into R. Most functions, however, expect text that has been loaded using the function `loadText()`. Texts can be loaded directly from XMI files, if the directory in which the files are stored is known. This has to be configured. In this guide, we assume the texts to be in a directory called `DATADIR`. The directory is expected to have a sub directory called `xmi`, with further sub directories for different data sources (e.g., `tg` for files coming from the TextGrid repository).
 
 ``` r
 library(DramaAnalysis)
