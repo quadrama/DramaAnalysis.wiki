@@ -14,7 +14,7 @@ This guide is also available as a vignette in the R console: `vignette(Configura
 Matrices
 --------
 
-As configuration matrices (Pfister 1988) are dependent on information about acts and scenes, we need to load the texts in such a way that this information is present. The function `load.text2()` does exactly that. Alternatively, one can use the dataset `rksp.0.mtext`.
+As configuration matrices (Pfister 1988) are dependent on information about acts and scenes, we need to load the texts in such a way that this information is present. The function `loadSegmentedText()` does exactly that. Alternatively, one can use the dataset `rksp.0`.
 
 ``` r
 require(DramaAnalysis)
