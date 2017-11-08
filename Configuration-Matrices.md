@@ -1,4 +1,4 @@
-![1.1.0](https://img.shields.io/badge/v-1.1.0-blue.svg)
+![1.2.0](https://img.shields.io/badge/v-1.2.0-blue.svg)
 
 This guide is also available as a vignette in the R console: `vignette(Configuration-Matrices)`.
 
@@ -14,7 +14,7 @@ This guide is also available as a vignette in the R console: `vignette(Configura
 Matrices
 --------
 
-As configuration matrices (Pfister 1988) are dependent on information about acts and scenes, we need to load the texts in such a way that this information is present. The function `loadSegmentedText()` does exactly that. Alternatively, one can use the dataset `rksp.0`.
+As configuration matrices (Pfister 1988) are dependent on information about acts and scenes, we need to load the texts in such a way that this information is present. The function `load.text2()` does exactly that. Alternatively, one can use the dataset `rksp.0.mtext`.
 
 ``` r
 require(DramaAnalysis)
@@ -23,14 +23,15 @@ data(rksp.0)
 colnames(rksp.0$mtext)
 ```
 
-    ##  [1] "corpus"                 "drama"                 
-    ##  [3] "begin.Act"              "end.Act"               
-    ##  [5] "Number.Act"             "begin.Scene"           
-    ##  [7] "end.Scene"              "Number.Scene"          
-    ##  [9] "begin"                  "end"                   
-    ## [11] "Speaker.figure_surface" "Speaker.figure_id"     
-    ## [13] "Token.surface"          "Token.pos"             
-    ## [15] "Token.lemma"            "length"
+    ##  [1] "corpus"                   "drama"                   
+    ##  [3] "begin.Act"                "end.Act"                 
+    ##  [5] "Number.Act"               "begin.Scene"             
+    ##  [7] "end.Scene"                "Number.Scene"            
+    ##  [9] "begin"                    "end"                     
+    ## [11] "Speaker.figure_surface"   "Speaker.figure_id"       
+    ## [13] "Token.surface"            "Token.pos"               
+    ## [15] "Token.lemma"              "length"                  
+    ## [17] "Mentioned.figure_surface" "Mentioned.figure_id"
 
 In addition to the regular text and speakers, this table also contains informatio about the scenes and acts in which each token is spoken.
 
@@ -58,10 +59,10 @@ c$matrix
 c$figure
 ```
 
-    ##  [1] "Prinz"        "Kammerdiener" "Conti"        "Marinelli"   
-    ##  [5] "Camillo"      "Claudia G."   "Pirro"        "Odoardo G."  
-    ##  [9] "Angelo"       "Emilia G."    "Appiani"      "Battista"    
-    ## [13] "Orsina"
+    ##  [1] Prinz        Kammerdiener Conti        Marinelli    Camillo     
+    ##  [6] Claudia G.   Pirro        Odoardo G.   Angelo       Emilia G.   
+    ## [11] Appiani      Battista     Orsina      
+    ## 13 Levels: Angelo Appiani Battista Camillo Claudia G. ... Pirro
 
 This creates a basic configuration matrix, but instead of just containing the presence or absence of a figure, it contains the number of spoken tokens for each act for each figure.
 
@@ -138,19 +139,19 @@ rksp.0.co
 ```
 
     ##       [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9] [,10] [,11] [,12] [,13]
-    ##  [1,]    2    0    0    0    0    0    0    0    1     0     0     1     0
-    ##  [2,]    0    5    0    0    4    0    1    0    2     0     0     1     0
-    ##  [3,]    0    0    4    0    2    0    1    0    3     0     0     0     1
-    ##  [4,]    0    0    0    1    0    0    0    0    0     0     0     0     1
-    ##  [5,]    0    4    2    0   13    0    3    0    3     3     1     3     0
-    ##  [6,]    0    0    0    0    0    2    0    0    0     0     0     0     2
-    ##  [7,]    0    1    1    0    3    0    7    0    4     2     0     0     2
-    ##  [8,]    0    0    0    0    0    0    0    2    0     0     0     0     2
-    ##  [9,]    1    2    3    0    3    0    4    0   19     4     3     1     9
-    ## [10,]    0    0    0    0    3    0    2    0    4    12     3     1     2
-    ## [11,]    0    0    0    0    1    0    0    0    3     3     6     0     1
-    ## [12,]    1    1    0    0    3    0    0    0    1     1     0     4     0
-    ## [13,]    0    0    1    1    0    2    2    2    9     2     1     0    17
+    ##  [1,]   17    2    2    9    1    0    0    2    0     2     0     1     1
+    ##  [2,]    2    2    0    0    0    0    0    0    0     0     0     0     0
+    ##  [3,]    2    0    2    0    0    0    0    0    0     0     0     0     0
+    ##  [4,]    9    0    0   19    0    3    1    4    1     4     2     3     3
+    ##  [5,]    1    0    0    0    1    0    0    0    0     0     0     0     0
+    ##  [6,]    0    0    0    3    0   13    3    3    0     3     4     2     1
+    ##  [7,]    0    0    0    1    0    3    4    1    1     0     1     0     0
+    ##  [8,]    2    0    0    4    0    3    1   12    0     2     0     0     3
+    ##  [9,]    0    0    0    1    0    0    1    0    2     0     0     0     0
+    ## [10,]    2    0    0    4    0    3    0    2    0     7     1     1     0
+    ## [11,]    0    0    0    2    0    4    1    0    0     1     5     0     0
+    ## [12,]    1    0    0    3    0    2    0    0    0     1     0     4     0
+    ## [13,]    1    0    0    3    0    1    0    3    0     0     0     0     6
 
 ``` r
 # add figure names

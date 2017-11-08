@@ -1,4 +1,4 @@
-![1.1.0](https://img.shields.io/badge/v-1.1.0-blue.svg)
+![1.2.0](https://img.shields.io/badge/v-1.2.0-blue.svg)
 
 This guide is also available as a vignette in the R console: `vignette(Presence)`.
 
@@ -23,12 +23,6 @@ Calculating presences
 ``` r
 pres <- list()
 pres[[1]] <- presence(texts[drama=="rksp.0",])
-```
-
-    ## Warning in mapply(function(x, y) {: Länge des längeren Objektes
-    ##  ist kein Vielfaches der Länge des kürzeren Objektes
-
-``` r
 #pres[[2]] <- presence(texts[drama=="vndf.0",])
 ```
 

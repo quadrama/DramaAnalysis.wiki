@@ -1,50 +1,61 @@
-![0.5.0](https://img.shields.io/badge/v-0.5.0-blue.svg)
+-   [Package Setup](#package-setup)
+-   [Installation of Data](#installation-of-data)
+-   [Loading of Dramatic texts](#loading-of-dramatic-texts)
 
-Default Loading
----------------
+In order to use the analysis functions in this package, you need NLP-pre-processed dramatic texts. To facilitate this, we are providing downloadable packages of pre-processed files in the correct format etc. Currently, we provide only the TextGrid repository as a collection, but others are planned. The current state of each data package is documented in [this repository](https://github.com/quadrama/Corpora).
 
-The package offers multiple ways of loading parts of an annotated text into R. Most functions, however, expect text that has been loaded using the function `loadText()`. Texts can be loaded directly from XMI files, if the directory in which the files are stored is known. This has to be configured. In this guide, we assume the texts to be in a directory called `DATADIR`. The directory is expected to have a sub directory called `xmi`, with further sub directories for different data sources (e.g., `tg` for files coming from the TextGrid repository).
+Package Setup
+-------------
+
+First, you will need to find a directory in which the data files are to be stored. By default, a directory called `QuaDramA` will be created in your home directory (`~`). On Windows, this is known as the Documents-folder.
+
+If you want to specify a different folder, you can do with the `setup()`-function:
+
+``` r
+setup(dataDirectory = "YOUR_FOLDER")
+```
+
+The setup function is responsible for starting the Java Virtual Machine in the background, which we need in order to load the pre-processed texts. It also sets the option `qd.datadir` to the given directory, such that other functions know this. **Whenever the R session is restarted, this function needs to be called again.**
+
+Installation of Data
+--------------------
+
+To install a data package, you simply run the function `installData()`. The download size is approximately 700MB, so it might take a while. Luckily, this only needs to be done once.
+
+``` r
+installData()
+```
+
+In addition, we provide a categorization of these texts into genres. It can be downloaded in a similar way.
+
+``` r
+installCollectionData()
+```
+
+Loading of Dramatic texts
+-------------------------
+
+Each dramatic text in one of our data packages has an id and we load texts using this id. The id itself is just a sequence of alphanumeric symbols. The function `loadAllInstalledIds()` gives you a list of all installed ids. This is not particularly helpful, that's why we keep an overview [in the corpus repository](https://github.com/quadrama/Corpora).
+
+Most functions expect text that is loaded by using the function `loadSegmentedText()`.
 
 ``` r
 library(DramaAnalysis)
-setup(datadir=DATADIR)
-rksp.0.text <- loadText("tg:rksp.0", includeTokens=TRUE)
-colnames(rksp.0.text)
+setup()
+text <- loadSegmentedText("tg:rksp.0")
 ```
-
-    ## [1] "length"                 "drama"                 
-    ## [3] "begin"                  "end"                   
-    ## [5] "Speaker.figure_surface" "Speaker.figure_id"     
-    ## [7] "Token.surface"          "Token.pos"             
-    ## [9] "Token.lemma"
-
-The resulting data.frame contains nine columns, with each word on a separate row. Column names are displayed above: Columns 1 and 2 are about the entire dramatic text (length in tokens and id), columns 3-6 are about utterances: begin and end character position of the utterance, and the speaker name and numeric id. The remaining 3 columns contain the surface, part of speech and lemma of each token.
 
 ``` r
-summary(rksp.0.text)
+colnames(text)
 ```
 
-    ##      length         drama           begin             end        
-    ##  Min.   :25365   rksp.0:25365   Min.   :   437   Min.   :  1155  
-    ##  1st Qu.:25365                  1st Qu.: 34607   1st Qu.: 34922  
-    ##  Median :25365                  Median : 68388   Median : 68911  
-    ##  Mean   :25365                  Mean   : 68445   Mean   : 68821  
-    ##  3rd Qu.:25365                  3rd Qu.:102639   3rd Qu.:102675  
-    ##  Max.   :25365                  Max.   :135644   Max.   :136152  
-    ##                                                                  
-    ##                          Speaker.figure_surface Speaker.figure_id
-    ##  Marinelli, Kammerherr des Prinzen. :5660       Min.   : 0.000   
-    ##  DER PRINZ                          :5553       1st Qu.: 2.000   
-    ##  ORSINA                             :2962       Median : 4.000   
-    ##  Odoardo,                           :2775       Mean   : 6.838   
-    ##  Emilia Galotti.                    :2363       3rd Qu.:11.000   
-    ##  Claudia Galotti, Eltern der Emilia.:2040       Max.   :18.000   
-    ##  (Other)                            :4012                        
-    ##  Token.surface     Token.pos      Token.lemma   
-    ##  ,      : 1698   $.     : 2930   --     : 4797  
-    ##  –      : 1229   NN     : 2814   der    : 1289  
-    ##  .      : 1171   PPER   : 2583   –      : 1229  
-    ##  ?      :  724   ADV    : 1960   sie    :  713  
-    ##  !      :  680   $,     : 1698   sein   :  680  
-    ##  Sie    :  498   ART    : 1433   ich    :  630  
-    ##  (Other):19365   (Other):11947   (Other):16027
+    ## NULL
+
+The resulting [data.frame](http://www.r-tutor.com/r-introduction/data-frame) contains 18 columns, with each word on a separate row. Column names are displayed above: Columns 1, 2, and 16 are about the entire dramatic text (corpus, id, and length in tokens), columns 3-8 are about the segment(s) a word appears in, columns 9-12 are about utterances: begin and end character position of the utterance, and the speaker name and numeric id. Columns 13-15 contain the surface, part of speech and lemma of each token, and columns 17 and 18 show information about mentioned characters.
+
+``` r
+summary(text)
+```
+
+    ##    Length     Class      Mode 
+    ##         1 character character

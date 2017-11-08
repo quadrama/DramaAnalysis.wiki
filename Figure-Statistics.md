@@ -1,4 +1,4 @@
-![1.1.0](https://img.shields.io/badge/v-1.1.0-blue.svg)
+![1.2.0](https://img.shields.io/badge/v-1.2.0-blue.svg)
 
 This guide is also available as a vignette in the R console: `vignette(Figure-Statistics)`.
 
@@ -31,29 +31,29 @@ summary(fstat)
 ```
 
     ##     corpus             drama               length             figure  
-    ##  Length:48          Length:48          Min.   :25365   Angelo    : 1  
+    ##  Length:47          Length:47          Min.   :25365   Angelo    : 1  
     ##  Class :character   Class :character   1st Qu.:25365   Appiani   : 1  
     ##  Mode  :character   Mode  :character   Median :28542   Battista  : 1  
-    ##                                        Mean   :27682   Camillo   : 1  
+    ##                                        Mean   :27663   Camillo   : 1  
     ##                                        3rd Qu.:28542   Claudia G.: 1  
-    ##                                        Max.   :28542   (Other)   :42  
-    ##                                                        NA's      : 1  
+    ##                                        Max.   :28542   Conti     : 1  
+    ##                                                        (Other)   :41  
     ##      tokens           types          utterances     utteranceLengthMean
     ##  Min.   :   2.0   Min.   :   2.0   Min.   :  1.00   Min.   : 2.00      
-    ##  1st Qu.:  60.5   1st Qu.:  47.5   1st Qu.:  3.75   1st Qu.:15.94      
-    ##  Median : 291.5   Median : 151.0   Median : 12.50   Median :23.39      
-    ##  Mean   :1123.1   Mean   : 379.8   Mean   : 34.12   Mean   :25.29      
-    ##  3rd Qu.:1579.0   3rd Qu.: 649.0   3rd Qu.: 50.25   3rd Qu.:32.11      
+    ##  1st Qu.:  62.5   1st Qu.:  48.5   1st Qu.:  4.00   1st Qu.:15.88      
+    ##  Median : 305.0   Median : 153.0   Median : 13.00   Median :23.60      
+    ##  Mean   :1146.6   Mean   : 387.6   Mean   : 34.83   Mean   :25.44      
+    ##  3rd Qu.:1765.0   3rd Qu.: 653.0   3rd Qu.: 50.50   3rd Qu.:32.39      
     ##  Max.   :5660.0   Max.   :1767.0   Max.   :221.00   Max.   :59.32      
     ##                                                                        
     ##  utteranceLengthSd   firstBegin        lastEnd      
     ##  Min.   : 1.528    Min.   :   437   Min.   :  3768  
-    ##  1st Qu.:10.696    1st Qu.:  4830   1st Qu.: 78205  
-    ##  Median :27.360    Median : 27273   Median :129572  
-    ##  Mean   :29.254    Mean   : 53294   Mean   :107806  
-    ##  3rd Qu.:42.218    3rd Qu.:123901   3rd Qu.:145428  
+    ##  1st Qu.:10.696    1st Qu.:  4813   1st Qu.: 77796  
+    ##  Median :27.360    Median : 27136   Median :130054  
+    ##  Mean   :29.254    Mean   : 52501   Mean   :108170  
+    ##  3rd Qu.:42.218    3rd Qu.:125344   3rd Qu.:145492  
     ##  Max.   :94.678    Max.   :147300   Max.   :152542  
-    ##  NA's   :8
+    ##  NA's   :7
 
 This figure statistics table already contains all the information we need and can be inspected and analysed directly. The remaining steps are only needed if you want to plot this information as a stacked bar chart.
 
@@ -64,9 +64,9 @@ summary(mat)
 ```
 
     ##        Length Class  Mode     
-    ## values 72     -none- numeric  
-    ## labels 70     -none- character
-    ## cs     72     -none- numeric
+    ## values 70     -none- numeric  
+    ## labels 68     -none- character
+    ## cs     70     -none- numeric
 
 ``` r
 head(mat$values,5)
