@@ -1,3 +1,9 @@
+![1.2.0](https://img.shields.io/badge/v-1.2.0-blue.svg)
+
+This guide is also available as a vignette in the R console: `vignette(Loading-Texts)`.
+
+---
+
 -   [Package Setup](#package-setup)
 -   [Installation of Data](#installation-of-data)
 -   [Loading of Dramatic texts](#loading-of-dramatic-texts)
