@@ -1,4 +1,4 @@
-![1.2.0](https://img.shields.io/badge/v-1.2.0-blue.svg)
+![2.0.0](https://img.shields.io/badge/v-2.0.0-blue.svg)
 
 This guide is also available as a vignette in the R console: `vignette(Configuration-Matrices)`.
 
@@ -14,7 +14,10 @@ This guide is also available as a vignette in the R console: `vignette(Configura
 Matrices
 --------
 
-As configuration matrices (Pfister 1988) are dependent on information about acts and scenes, we need to load the texts in such a way that this information is present. The function `load.text2()` does exactly that. Alternatively, one can use the dataset `rksp.0.mtext`.
+As configuration matrices (Pfister 1988) are dependent on information
+about acts and scenes, we need to load the texts in such a way that this
+information is present. The function `load.text2()` does exactly that.
+Alternatively, one can use the dataset `rksp.0.mtext`.
 
 ``` r
 require(DramaAnalysis)
@@ -33,7 +36,8 @@ colnames(rksp.0$mtext)
     ## [15] "Token.lemma"              "length"                  
     ## [17] "Mentioned.figure_surface" "Mentioned.figure_id"
 
-In addition to the regular text and speakers, this table also contains informatio about the scenes and acts in which each token is spoken.
+In addition to the regular text and speakers, this table also contains
+informatio about the scenes and acts in which each token is spoken.
 
 ``` r
 c <- configuration(rksp.0$mtext)
@@ -59,14 +63,19 @@ c$matrix
 c$figure
 ```
 
-    ##  [1] Prinz        Kammerdiener Conti        Marinelli    Camillo     
-    ##  [6] Claudia G.   Pirro        Odoardo G.   Angelo       Emilia G.   
-    ## [11] Appiani      Battista     Orsina      
-    ## 13 Levels: Angelo Appiani Battista Camillo Claudia G. ... Pirro
+    ##  [1] DER PRINZ        DER KAMMERDIENER CONTI            MARINELLI       
+    ##  [5] CAMILLO ROTA     CLAUDIA GALOTTI  PIRRO            ODOARDO GALOTTI 
+    ##  [9] ANGELO           EMILIA           APPIANI          BATTISTA        
+    ## [13] ORSINA          
+    ## 13 Levels: ANGELO APPIANI BATTISTA CAMILLO ROTA CLAUDIA GALOTTI ... PIRRO
 
-This creates a basic configuration matrix, but instead of just containing the presence or absence of a figure, it contains the number of spoken tokens for each act for each figure.
+This creates a basic configuration matrix, but instead of just
+containing the presence or absence of a figure, it contains the number
+of spoken tokens for each act for each figure.
 
-We can use this easily to create a stacked bar chart, showing the distribution visually (you probably need a color palette with more than ten colors ... )
+We can use this easily to create a stacked bar chart, showing the
+distribution visually (you probably need a color palette with more than
+ten colors … )
 
 ``` r
 par(mar=c(2,2,2,10))
@@ -81,7 +90,10 @@ barplot(c$matrix,
 
 ![](Configuration-Matrices_files/figure-markdown_github/unnamed-chunk-3-1.png)
 
-Since each act has a different length, it would be useful to normalize each block, according to the total number of spoken tokens. This way, we can display the relative active presence of each figure in each act. We normalize by dividing by the sum of each column.
+Since each act has a different length, it would be useful to normalize
+each block, according to the total number of spoken tokens. This way, we
+can display the relative active presence of each figure in each act. We
+normalize by dividing by the sum of each column.
 
 ``` r
 c$matrix <- scale(c$matrix, center=FALSE, scale=colSums(c$matrix))
@@ -122,7 +134,10 @@ barplot(c$matrix,
 Copresence
 ----------
 
-Configuration matrices are also often used to get an overview of who is copresent on stage. First, we create a configuration matrix that only represents presence or absence of a figure (and we switch to scenes). Obviously, the resulting matrix has many more columns.
+Configuration matrices are also often used to get an overview of who is
+copresent on stage. First, we create a configuration matrix that only
+represents presence or absence of a figure (and we switch to scenes).
+Obviously, the resulting matrix has many more columns.
 
 ``` r
 c <- configuration(rksp.0$mtext, onlyPresence = TRUE, by="Scene")
@@ -131,7 +146,8 @@ c <- configuration(rksp.0$mtext, onlyPresence = TRUE, by="Scene")
 # c$matrix 
 ```
 
-Creating a co-occurrence matrix is a simple matter of matrix multiplication:
+Creating a co-occurrence matrix is a simple matter of matrix
+multiplication:
 
 ``` r
 rksp.0.co <- c$matrix %*% t(c$matrix)
@@ -184,17 +200,23 @@ axis(2, at = seq(0,1,length.out = length(c$figure)), labels = c$figure, las=1)
 
 ![](Configuration-Matrices_files/figure-markdown_github/unnamed-chunk-7-1.png)
 
-Apparently, Marinelli and Der Prinz have the most shared scenes. Marinelli also shares a scene with most other figures (vertical bar).
+Apparently, Marinelli and Der Prinz have the most shared scenes.
+Marinelli also shares a scene with most other figures (vertical bar).
 
 ### As Network
 
-... or even a co-occurrence network, using the package `igraph`. A nice introduction in igraph can be found in (Arnold and Tilton 2015), particularly for literary networks.
+… or even a co-occurrence network, using the package `igraph`. A nice
+introduction in igraph can be found in (Arnold and Tilton 2015),
+particularly for literary networks.
 
 ``` r
 require(igraph)
 ```
 
-Technically, the matrix we created before is an [adjacency matrix](https://en.wikipedia.org/wiki/Adjacency_matrix). It is therefore simple to convert it to a graph, and igraph offers the function `graph_from_adjacency_matrix()` for this.
+Technically, the matrix we created before is an [adjacency
+matrix](https://en.wikipedia.org/wiki/Adjacency_matrix). It is therefore
+simple to convert it to a graph, and igraph offers the function
+`graph_from_adjacency_matrix()` for this.
 
 ``` r
 g <- graph_from_adjacency_matrix(rksp.0.co, 
@@ -219,7 +241,9 @@ plot.igraph(g,
 
 ### Graph Export
 
-As a final step, one might want to further work on the graph using [Gephi](https://gephi.org), or other tools. In order to do so, one can export the graph into an appropriate file:
+As a final step, one might want to further work on the graph using
+[Gephi](https://gephi.org), or other tools. In order to do so, one can
+export the graph into an appropriate file:
 
 ``` r
 write_graph(g, 
@@ -227,7 +251,8 @@ write_graph(g,
             format="graphml")
 ```
 
-This results in a file called [`rksp.0.graphml`](rksp.0.graphml), that starts similarly as this:
+This results in a file called [`rksp.0.graphml`](rksp.0.graphml), that
+starts similarly as this:
 
 ``` xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -253,6 +278,10 @@ This file can be opened with Gephi.
 References
 ----------
 
-Arnold, Taylor, and Lauren Tilton. 2015. *Humanities Data in R*. Springer International Publishing. doi:[10.1007/978-3-319-20702-5](https://doi.org/10.1007/978-3-319-20702-5).
+Arnold, Taylor, and Lauren Tilton. 2015. *Humanities Data in R*.
+Springer International Publishing.
+<https://doi.org/10.1007/978-3-319-20702-5>.
 
-Pfister, Manfred. 1988. *The Theory and Analysis of Drama*. Translated by John Halliday. European Studies in English Literature. Cambridge University Press. doi:[10.1017/CBO9780511553998](https://doi.org/10.1017/CBO9780511553998).
+Pfister, Manfred. 1988. *The Theory and Analysis of Drama*. Translated
+by John Halliday. European Studies in English Literature. Cambridge
+University Press. <https://doi.org/10.1017/CBO9780511553998>.
