@@ -1,4 +1,4 @@
-![2.0.0](https://img.shields.io/badge/v-2.0.0-blue.svg)
+![2.0.1](https://img.shields.io/badge/v-2.0.1-blue.svg)
 
 This guide is also available as a vignette in the R console: `vignette(Figure-Statistics)`.
 
