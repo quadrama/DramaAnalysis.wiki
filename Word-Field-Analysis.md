@@ -1,4 +1,4 @@
-![2.0.1](https://img.shields.io/badge/v-2.0.1-blue.svg)
+![2.1.0](https://img.shields.io/badge/v-2.1.0-blue.svg)
 
 This guide is also available as a vignette in the R console: `vignette(Word-Field-Analysis)`.
 
@@ -133,28 +133,28 @@ names(wf)
 
     ## [1] "Liebe"   "Familie"
 
-`loadFields()` offers parameters to load from different URLs via http or
-to load from plain text files that are stored locally. The latter can be
-achieved by specifying the directory as `baseurl`. Entries for each
-keyword should then be stored in a file named like the keyword, and
-ending with `txt` (by default, can be overwritten). See `?loadFields`
-for details. Some of the options can also be specified through
-`dictionaryStatistics()`, as exemplified below.
+The function `loadFields()` offers parameters to load from different
+URLs via http or to load from plain text files that are stored locally.
+The latter can be achieved by specifying the directory as `baseurl`.
+Entries for each keyword should then be stored in a file named like the
+keyword, and ending with `txt` (by default, can be overwritten). See
+`?loadFields` for details. Some of the options can also be specified
+through `dictionaryStatistics()`, as exemplified below.
 
 The following examples use the baseurl
 `https://raw.githubusercontent.com/quadrama/metadata/ec8ae3ddd32fa71be4ea0e7f6c634002a002823d/fields/`,
 i.e., a specific version of the fields we have been using in QuaDramA.
 
 ``` r
-# code is more readable if we define this variable 
 baseUrl <- "https://raw.githubusercontent.com/quadrama/metadata/ec8ae3ddd32fa71be4ea0e7f6c634002a002823d/fields/"
+wfields <- loadFields(fieldnames = c("Liebe", "Krieg", "Familie", "Ratio", "Religion"), 
+                      baseurl = baseUrl)
+```
 
-
+``` r
 dstat <- dictionaryStatistics(
   rksp.0$mtext,  # the text
-  fieldnames=  # fields we want to measure
-    c("Liebe", "Krieg", "Familie", "Ratio", "Religion"),
-  baseurl = baseUrl,            # specify url
+  fields = wfields,
   names = TRUE,                 # use figure names (instead of ids)
   normalizeByFigure = TRUE,   # normalization by figure
   normalizeByField = TRUE,    # normalization by field
@@ -181,7 +181,7 @@ barplot(as.matrix(dstat[9,4:8]), # we select Emilia's line
         )
 ```
 
-![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-11-1.png)
+![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-14-1.png)
 
 ### Bar plot by field
 
@@ -198,7 +198,7 @@ barplot(as.matrix(dstat$Liebe),
         )
 ```
 
-![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-12-1.png)
+![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-15-1.png)
 
 Dictionary Based Distance
 -------------------------
@@ -218,29 +218,43 @@ individual characters, their name might be a good idea.
 
 ``` r
 dsl <- dictionaryStatistics(rksp.0$mtext, 
-                            fieldnames = c("Liebe","Krieg","Familie","Religion"),
+                            fields = wfields,
                             normalizeByFigure=TRUE,
                             asList=TRUE)
 dsl$mat
 ```
 
-    ##                        Liebe       Krieg     Familie     Religion
-    ## angelo           0.001474926 0.002949853 0.002949853 0.0014749263
-    ## appiani          0.006178288 0.004413063 0.009708738 0.0000000000
-    ## battista         0.000000000 0.000000000 0.009852217 0.0000000000
-    ## camillo_rota     0.009433962 0.009433962 0.000000000 0.0000000000
-    ## claudia_galotti  0.005147403 0.004679457 0.013570426 0.0028076743
-    ## conti            0.013089005 0.000000000 0.005235602 0.0000000000
-    ## der_kammerdiener 0.000000000 0.000000000 0.000000000 0.0000000000
-    ## der_prinz        0.005222402 0.002881325 0.005042319 0.0019809112
-    ## emilia           0.006347863 0.003385527 0.023698688 0.0038087177
-    ## marinelli        0.006537102 0.003180212 0.009363958 0.0010600707
-    ## odoardo_galotti  0.003825780 0.004414361 0.015303119 0.0029429076
-    ## orsina           0.005064146 0.002700878 0.005739365 0.0006752194
-    ## pirro            0.000000000 0.000000000 0.008196721 0.0027322404
+    ##                        Liebe       Krieg     Familie       Ratio
+    ## angelo           0.001474926 0.002949853 0.002949853 0.007374631
+    ## appiani          0.006178288 0.004413063 0.009708738 0.006178288
+    ## battista         0.000000000 0.000000000 0.009852217 0.000000000
+    ## camillo_rota     0.009433962 0.009433962 0.000000000 0.047169811
+    ## claudia_galotti  0.005147403 0.004679457 0.013570426 0.004211511
+    ## conti            0.013089005 0.000000000 0.005235602 0.002617801
+    ## der_kammerdiener 0.000000000 0.000000000 0.000000000 0.000000000
+    ## der_prinz        0.005222402 0.002881325 0.005042319 0.003781740
+    ## emilia           0.006347863 0.003385527 0.023698688 0.004655099
+    ## marinelli        0.006537102 0.003180212 0.009363958 0.004063604
+    ## odoardo_galotti  0.003825780 0.004414361 0.015303119 0.006180106
+    ## orsina           0.005064146 0.002700878 0.005739365 0.004726536
+    ## pirro            0.000000000 0.000000000 0.008196721 0.002732240
+    ##                      Religion
+    ## angelo           0.0014749263
+    ## appiani          0.0000000000
+    ## battista         0.0000000000
+    ## camillo_rota     0.0000000000
+    ## claudia_galotti  0.0028076743
+    ## conti            0.0000000000
+    ## der_kammerdiener 0.0000000000
+    ## der_prinz        0.0019809112
+    ## emilia           0.0038087177
+    ## marinelli        0.0010600707
+    ## odoardo_galotti  0.0029429076
+    ## orsina           0.0006752194
+    ## pirro            0.0027322404
 
-Every character is now represent with four numbers, which can be
-interpreted as a vector in four-dimensional space. This means, we can
+Every character is now represent with five numbers, which can be
+interpreted as a vector in five-dimensional space. This means, we can
 easily apply distance metrics supplied by the function `dist()` (from
 the default package `stats`). By default, `dist()` calculates [Euclidean
 distance](https://en.wikipedia.org/wiki/Euclidean_distance). The data
@@ -254,31 +268,31 @@ cdist
 ```
 
     ##                       angelo     appiani    battista camillo_rota
-    ## appiani          0.008492381                                     
-    ## battista         0.007790705 0.007593876                         
-    ## camillo_rota     0.010782716 0.011404755 0.016585098             
-    ## claudia_galotti  0.011447769 0.004891764 0.008372645  0.015264973
-    ## conti            0.012287739 0.009340347 0.013879308  0.011391686
-    ## der_kammerdiener 0.004664126 0.012325013 0.009852217  0.013341637
-    ## der_prinz        0.004322350 0.005381394 0.007914205  0.009488060
-    ## emilia           0.021445188 0.014536493 0.016062013  0.024944774
-    ## marinelli        0.008184836 0.001700380 0.007362717  0.011675129
-    ## odoardo_galotti  0.012744782 0.006744784 0.008514471  0.017305903
-    ## orsina           0.004622272 0.004514945 0.007093080  0.009890701
-    ## pirro            0.006323568 0.008209610 0.003194652  0.015894989
+    ## appiani          0.008576233                                     
+    ## battista         0.010727547 0.009789698                         
+    ## camillo_rota     0.041230126 0.042548483 0.050000566             
+    ## claudia_galotti  0.011876731 0.005272340 0.009372194  0.045589856
+    ## conti            0.013176341 0.009995957 0.014124025  0.045985347
+    ## der_kammerdiener 0.008725781 0.013786849 0.009852217  0.049020306
+    ## der_prinz        0.005620639 0.005890912 0.008771328  0.044413377
+    ## emilia           0.021616936 0.014616078 0.016722984  0.049292418
+    ## marinelli        0.008829181 0.002713518 0.008409666  0.044659307
+    ## odoardo_galotti  0.012800639 0.006744784 0.010520928  0.044493260
+    ## orsina           0.005327082 0.004742606 0.008523610  0.043580472
+    ## pirro            0.007844699 0.008903535 0.004203682  0.047194792
     ##                  claudia_galotti       conti der_kammerdiener   der_prinz
     ## appiani                                                                  
     ## battista                                                                 
     ## camillo_rota                                                             
     ## claudia_galotti                                                          
-    ## conti                0.012740435                                         
-    ## der_kammerdiener     0.015505888 0.014097290                             
-    ## der_prinz            0.008755058 0.008610856      0.008057575            
-    ## emilia               0.010329528 0.020305090      0.025057759 0.018786214
-    ## marinelli            0.004992744 0.008438498      0.011901887 0.004619770
-    ## odoardo_galotti      0.002199427 0.014673430      0.016642396 0.010512384
-    ## orsina               0.008354315 0.008508984      0.008144725 0.001499437
-    ## pirro                0.008790647 0.013695088      0.008640103 0.006788981
+    ## conti                0.012839727                                         
+    ## der_kammerdiener     0.016067651 0.014338287                             
+    ## der_prinz            0.008765600 0.008689166      0.008900903            
+    ## emilia               0.010339048 0.020407039      0.025486492 0.018806504
+    ## marinelli            0.004994935 0.008561460      0.012576478 0.004628360
+    ## odoardo_galotti      0.002951752 0.015099654      0.017752832 0.010782503
+    ## orsina               0.008370175 0.008766389      0.009416830 0.001772273
+    ## pirro                0.008914242 0.013695566      0.009061816 0.006869623
     ##                       emilia   marinelli odoardo_galotti      orsina
     ## appiani                                                             
     ## battista                                                            
@@ -288,10 +302,10 @@ cdist
     ## der_kammerdiener                                                    
     ## der_prinz                                                           
     ## emilia                                                              
-    ## marinelli        0.014598545                                        
-    ## odoardo_galotti  0.008868743 0.006906020                            
-    ## orsina           0.018288596 0.003960447     0.010053725            
-    ## pirro            0.017123870 0.007550235     0.009201546 0.006573450
+    ## marinelli        0.014610523                                        
+    ## odoardo_galotti  0.008998903 0.007223067                            
+    ## orsina           0.018288736 0.004015547     0.010158260            
+    ## pirro            0.017231492 0.007666719     0.009826303 0.006869313
 
 In particular, we can show these distances in a network:
 
@@ -300,6 +314,8 @@ require(igraph)
 ```
 
     ## Loading required package: igraph
+
+    ## Warning: package 'igraph' was built under R version 3.4.4
 
     ## Loading required package: methods
 
@@ -334,7 +350,7 @@ plot.igraph(g,
             )  
 ```
 
-![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-15-1.png)
+![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-18-1.png)
 
 Development over the course of the play
 ---------------------------------------
@@ -347,7 +363,7 @@ then re-organize this output so that each character has its own list.
 
 ``` r
 dsl <- dictionaryStatistics(rksp.0$mtext, 
-                            fieldnames = c("Liebe","Krieg","Familie","Religion"),
+                            fields = wfields,
                             normalizeByFigure=TRUE,
                             asList=TRUE,
                             segment="Scene")
@@ -359,17 +375,22 @@ We can now easily plot the theme progress over the course of the play:
 
 ``` r
 matplot(dsl$marinelli$mat,type="l",col="black")
-legend(x="topright",legend=colnames(dsl$marinelli$mat),lty=1:5)
+legend(x="topleft",legend=colnames(dsl$marinelli$mat),lty=1:5)
 ```
 
-![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-17-1.png)
+![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-20-1.png)
 
 Or cumulatively add up the numbers:
 
 ``` r
 mat <- apply(dsl$marinelli$mat,2,cumsum)
 matplot(mat,type="l",col="black")
-legend(x="topright",legend=colnames(mat),lty=1:5)
+
+# Add act lines
+al <- rle(dsl$marinelli$Number.Act)
+abline(v=cumsum(al$lengths[-1]))
+
+legend(x="topleft",legend=colnames(mat),lty=1:5)
 ```
 
-![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-18-1.png)
+![](Word-Field-Analysis_files/figure-markdown_github/unnamed-chunk-21-1.png)

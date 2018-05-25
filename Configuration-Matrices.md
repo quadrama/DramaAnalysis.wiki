@@ -1,4 +1,4 @@
-![2.0.1](https://img.shields.io/badge/v-2.0.1-blue.svg)
+![2.1.0](https://img.shields.io/badge/v-2.1.0-blue.svg)
 
 This guide is also available as a vignette in the R console: `vignette(Configuration-Matrices)`.
 
@@ -212,6 +212,8 @@ particularly for literary networks.
 ``` r
 require(igraph)
 ```
+
+    ## Warning: package 'igraph' was built under R version 3.4.4
 
 Technically, the matrix we created before is an [adjacency
 matrix](https://en.wikipedia.org/wiki/Adjacency_matrix). It is therefore
