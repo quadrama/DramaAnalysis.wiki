@@ -121,7 +121,8 @@ text(x=b, y=t(head(mat$cs,top)+(head(mat$values,top)/2)),
 ```
 
 ![](Figure-Statistics_files/figure-markdown_github/unnamed-chunk-5-1.png)
-\#\#\# Character meta data
+
+### Character meta data
 
 We will now combine this information with additional meta data about
 characters, i.e., gender.
